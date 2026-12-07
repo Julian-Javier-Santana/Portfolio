@@ -1,13 +1,8 @@
 ---
 layout: default
 ---
-<section class="home-intro">
-  <p class="eyebrow">Cornell University</p>
-  <h1>Mechanical engineering.</h1>
-  {{ content }}
-</section>
-<section class="selected-work" aria-labelledby="selected-work-heading">
-  <h2 id="selected-work-heading" class="section-label">Selected work</h2>
+<section class="gallery-intro"><h1>Projects</h1></section>
+<div class="selected-work">
   {% assign projects = site.projects | reverse %}
-  {% for project in projects %}{% include project-card.html project=project heading="h3" %}{% endfor %}
-</section>
+  {% for project in projects %}{% include project-card.html project=project heading="h2" %}{% endfor %}
+</div>
