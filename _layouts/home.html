@@ -1,8 +1,12 @@
 ---
 layout: default
 ---
-<section class="gallery-intro"><h1>Projects</h1></section>
+<section class="home-intro" aria-label="About me">
+  <h1>{{ site.name }}</h1>
+  {{ content }}
+</section>
+<h2 class="section-label">Projects</h2>
 <div class="selected-work">
   {% assign projects = site.projects | reverse %}
-  {% for project in projects %}{% include project-card.html project=project heading="h2" %}{% endfor %}
+  {% for project in projects %}{% include project-card.html project=project heading="h3" %}{% endfor %}
 </div>
