@@ -27,7 +27,10 @@ permalink: /projects/automobile-air-conditioning/
 </section>
 
 <section id="calculations" class="calculations" aria-labelledby="calculations-heading">
-  <h2 id="calculations-heading">Calculations</h2>
+  <div class="calculations-title">
+    <h2 id="calculations-heading">Calculations</h2>
+    <small>Summarized by AI for legibility</small>
+  </div>
   <section class="calculation-section">
     <h3>Part A</h3>
     <ol class="work-steps">
