@@ -2,11 +2,11 @@
 layout: default
 ---
 <section class="home-intro" aria-label="About me">
-  <div class="home-name">
+  <h1>{{ site.name }}</h1>
+  <div class="profile-intro">
     <img class="profile-photo" src="{{ '/assets/images/profile-pic.jpg' | relative_url }}" alt="Portrait of Julian Javier Santana" width="40" height="40">
-    <h1>{{ site.name }}</h1>
+    {{ content }}
   </div>
-  {{ content }}
 </section>
 <h2 class="section-label">Projects</h2>
 <div class="selected-work">
