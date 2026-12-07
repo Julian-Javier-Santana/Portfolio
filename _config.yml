@@ -47,7 +47,6 @@ plugins:
 exclude:
   - README.md
   - assets/readme/
-  - assets/images/profile-pic.jpg
   - assets/images/spaceship-design.jpg
   - assets/images/radio-machine.jpg
   - assets/images/radio-machine-cad.jpg

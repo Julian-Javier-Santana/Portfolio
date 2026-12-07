@@ -22,6 +22,12 @@
     </nav>
   </header>
   <main id="main" class="wrap" tabindex="-1">{{ content }}</main>
-  <footer class="site-footer wrap"><span>{{ site.name }}</span><a href="{{ '/assets/CV.pdf' | relative_url }}">R&eacute;sum&eacute; (PDF)</a></footer>
+  <footer class="site-footer wrap">
+    <span>{{ site.name }}</span>
+    <nav class="footer-links" aria-label="Profile links">
+      <a href="{{ '/assets/CV.pdf' | relative_url }}">R&eacute;sum&eacute; (PDF)</a>
+      <a href="https://www.linkedin.com/in/julianjaviersantana">LinkedIn</a>
+    </nav>
+  </footer>
 </body>
 </html>
