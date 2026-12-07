@@ -1,16 +1,8 @@
 ---
 layout: default
 ---
-
-<!-- The page title and the cards share the same left and right edges. -->
-<div class="gallery-container">
-  {{ content }}
-
-  <!-- One card per file in the _projects folder, newest first. -->
-  <div class="project-gallery">
-    {% assign newest = site.projects | reverse %}
-    {% for project in newest %}
-      {% include project-card.html project=project %}
-    {% endfor %}
-  </div>
+<section class="gallery-intro">{{ content }}</section>
+<div class="selected-work">
+  {% assign projects = site.projects | reverse %}
+  {% for project in projects %}{% include project-card.html project=project heading="h2" %}{% endfor %}
 </div>

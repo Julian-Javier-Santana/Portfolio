@@ -1,4 +1,5 @@
 ---
+published: false
 layout: cv
 title: CV
 permalink: /cv/
