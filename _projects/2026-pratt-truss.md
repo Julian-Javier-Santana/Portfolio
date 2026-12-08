@@ -22,6 +22,10 @@ method_steps:
     My next step was creating an arbitrary design–from later research, I found this to be a 4-panel Pratt truss. My first step in analyzing this arbitrary design was to determine the force at each bottom pin due to the 30 kN applied load, w. I first divided the applied load by two, as I was only analyzing one side of the truss. Then, since the load is applied evenly across the truss, I modeled each 3m segment as receiving 3.75 kN of applied load. Lastly, I modeled each pin as receiving ½ of the applied load of each adjacent 3m segment. Thus, force on pins C, D, and E due to applied load is 3.75 kN, and force on pins A and B due to applied load is 1.875 kN.
   - >-
     I then found the force in each member in terms of height. At pins A and B, I used half of the support reactions, as I was only analyzing one side of the truss. Again, I ignored the self-weight of the truss. I only analyzed half the pins because the loading is symmetric. Therefore, the pin and member results can be applied to their mirrored counterparts.
+  - >-
+    Next, I determined the weight of the truss as a function of height. For this initial analysis, I chose a placeholder material of ASTM-A36 structural steel from the textbook. I found its material properties and assumed a solid, circular cross-section. For each member, I derived an equation for its minimum diameter given its internal force as a function of height to resist buckling and an equation for the minimum diameter as a function of height to resist yield due to tension. Then, based on whichever diameter was larger, I derived an equation for the weight of the member as a function of height, using density, diameter as a function of height, acceleration due to gravity, and length as a function of height.
+  - >-
+    Then, I prompted an LLM to create a simple Python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height, as well as a table displaying the calculated properties of the members at the location of minimum weight. The inputs for this Python script are E, ρ, g, and σ_y. I also input the tensions of each member as a function of height, as well as length of each member as a function of height.
 ---
 
 My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, made of Carbon Fiber Reinforced Polymer (CFRP) members. The members in tension are solid rods and the members in compression are square tubes.
@@ -39,13 +43,13 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         <div class="viewer-controls" data-viewer-controls hidden>
           <label for="truss-work-page">Page</label>
           <select id="truss-work-page" aria-label="Drawn work page"></select>
-          <span>of 12</span>
+          <span>of 17</span>
         </div>
         <p class="viewer-status" data-page-status aria-live="polite">Initial free-body diagram</p>
         <a href="{{ '/assets/pratt-truss/drawn-work.pdf' | relative_url }}" target="_blank" rel="noopener">Open full PDF</a>
       </div>
       {%- for step in page.method_steps %}
-        <p class="viewer-method-step" data-viewer-step="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}><strong>{{ forloop.index }}.</strong> {{ step | escape }}</p>
+        <p class="viewer-method-step" data-viewer-step="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}><strong>{{ forloop.index }}.</strong> {{ step | escape | replace: 'σ_y', '&sigma;<sub>y</sub>' }}</p>
       {%- endfor %}
       <div class="viewer-stage">
         <a class="viewer-page" data-page-link href="{{ '/assets/pratt-truss/IMG_0067.PNG' | relative_url }}" aria-label="Open original page 1 at full size" target="_blank" rel="noopener">
@@ -73,7 +77,12 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           {"src":"{{ '/assets/pratt-truss/IMG_0075.PNG' | relative_url }}","alt":"Pin C horizontal and vertical force balances","label":"Pin C force balances","step":3},
           {"src":"{{ '/assets/pratt-truss/IMG_0076.PNG' | relative_url }}","alt":"Pin F free-body diagram and vertical force balance","label":"Pin F diagram","step":3},
           {"src":"{{ '/assets/pratt-truss/IMG_0077.PNG' | relative_url }}","alt":"Pin F diagonal member force and horizontal force balance","label":"Pin F force balances","step":3},
-          {"src":"{{ '/assets/pratt-truss/IMG_0078.PNG' | relative_url }}","alt":"Pin F horizontal compression force in terms of height","label":"Pin F result","step":3}
+          {"src":"{{ '/assets/pratt-truss/IMG_0078.PNG' | relative_url }}","alt":"Pin F horizontal compression force in terms of height","label":"Pin F result","step":3},
+          {"src": "{{ '/assets/pratt-truss/IMG_0079.PNG' | relative_url }}", "alt": "ASTM A36 steel properties", "label": "ASTM A36 steel properties", "step": 4},
+          {"src": "{{ '/assets/pratt-truss/IMG_0080.PNG' | relative_url }}", "alt": "Euler buckling diameter", "label": "Euler buckling diameter", "step": 4},
+          {"src": "{{ '/assets/pratt-truss/IMG_0081.PNG' | relative_url }}", "alt": "Yield criterion", "label": "Yield criterion", "step": 4},
+          {"src": "{{ '/assets/pratt-truss/IMG_0082.PNG' | relative_url }}", "alt": "Yield diameter and member weight", "label": "Yield diameter and member weight", "step": 4},
+          {"src": "{{ '/assets/pratt-truss/IMG_0083.PNG' | relative_url }}", "alt": "Member weight as a function of height", "label": "Member weight as a function of height", "step": 4}
         ]
       </script>
     </div>
@@ -144,11 +153,48 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             <i>T</i><sub>FG</sub> = &minus;7.5 kN / tan &theta; = &minus;(22.5 kN&middot;m) / <i>h</i> (compression)
           </p>
         </li>
+        <li class="force-step">
+          <p class="method-step-copy">{{ page.method_steps[3] | escape }}</p>
+          <h3>Minimum diameter and member weight</h3>
+          <p class="equation"><i>E</i> = 200 GPa<br>&rho; = 7860 kg/m&sup3;<br><i>g</i> = 9.81 m/s&sup2;<br>&sigma;<sub>y</sub> = 250 MPa<br><i>n</i> = 2</p>
+          <p class="equation"><i>d</i><sub>buckling</sub> = [128|<i>F</i>(<i>h</i>)|<i>L</i>(<i>h</i>)&sup2; / (&pi;&sup3;<i>E</i>)]<sup>1/4</sup><br>
+            <i>d</i><sub>yield</sub> = [8|<i>F</i>(<i>h</i>)| / (&pi;&sigma;<sub>y</sub>)]<sup>1/2</sup><br>
+            <i>d</i>(<i>h</i>) = max(<i>d</i><sub>buckling</sub>, <i>d</i><sub>yield</sub>)<br>
+            <i>W</i>(<i>h</i>) = [&pi;<i>d</i>(<i>h</i>)&sup2; / 4] <i>L</i>(<i>h</i>) &rho;<i>g</i>
+          </p>
+        </li>
+        <li class="force-step">
+          <p class="method-step-copy">{{ page.method_steps[4] | escape | replace: 'σ_y', '&sigma;<sub>y</sub>' }}</p>
+          <details class="llm-prompt">
+            <summary>LLM prompt</summary>
+            <p>&ldquo;create a simple python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height(in meters), as well as a table displaying the calculated properties of the members at the location of minimum weight. Sweep heights from 2 to 3 meters. Use values E = 200 Gpa, rho = 7860 kg/m^3, yield strength = 250 Mpa. Attached are images of my truss, my equations for weight, tension, and length of each member as a function of height. Multiply the final number by 4, as my equations are for only half the members of one side of my truss.&rdquo;</p>
+          </details>
+          {% assign sweep = site.data.pratt_truss_height_sweep -%}
+          <h3 id="height-sweep">LLM output</h3>
+          <p><strong>Minimum sampled weight: {{ sweep.weight_kN }} kN at {{ sweep.height_m }} m.</strong></p>
+          <p class="calculation-note">ASTM A36 steel trial. Heights sampled every 0.001 m from 2.000 to 3.000 m. The script uses the larger of the two diameter estimates for each listed member and multiplies their total weight by four.</p>
+          <figure class="height-sweep-plot">
+            <img src="{{ '/assets/pratt-truss/height-sweep.png' | relative_url }}" alt="Weight versus height from 2 to 3 meters for the four-panel steel truss, with a minimum of 5.403 kN at 2.128 m." width="1440" height="810" loading="lazy">
+          </figure>
+          <div class="table-scroll" role="region" aria-label="Member properties at minimum sampled weight" tabindex="0">
+            <table class="height-sweep-table">
+              <caption>One mirrored half of one longitudinal truss at {{ sweep.height_m }} m</caption>
+              <thead><tr><th scope="col">Member</th><th scope="col">Length (m)</th><th scope="col">Force (kN)</th><th scope="col">Buckling diameter (mm)</th><th scope="col">Yield diameter (mm)</th><th scope="col">Selected diameter (mm)</th><th scope="col">Weight (N)</th></tr></thead>
+              <tbody>
+              {%- for row in sweep.members %}
+                <tr><th scope="row">{{ row.member }}</th><td>{{ row.length_m | round: 3 }}</td><td>{{ row.force_kN | round: 3 }}</td><td>{{ row.buckling_mm | round: 2 }}</td><td>{{ row.yield_mm | round: 2 }}</td><td>{{ row.diameter_mm | round: 2 }}</td><td>{{ row.weight_N | round: 2 }}</td></tr>
+              {%- endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="calculation-note">Positive force is tension. Negative force is compression. The total covers the six listed members and their counterparts. Member DG is outside this weight calculation.</p>
+          <p><a href="{{ '/assets/pratt-truss/height_sweep.py' | relative_url }}" download>Download Python script</a></p>
+        </li>
       </ol>
       <details>
         <summary>AI disclosure</summary>
         <p>Prompt excerpt: “Leave my drawing as they are, but feel free to put a toggle for drawn work and Ai legibile for the working out of forces. make sure it is clear the text was extracted by ai.”</p>
-        <p>The AI transcribed the equations above and formatted the page. It checked the typed equations against the screenshots and used the final expression at Pin F because an intermediate line has a sign discrepancy.</p>
+        <p>The AI transcribed the equations above and formatted the page. It checked the typed equations against the screenshots and used the final expression at Pin F because an intermediate line has a sign discrepancy. The AI generated the height-sweep script, plot, and table, then checked the calculated diameters against the original buckling and yield equations.</p>
       </details>
     </div>
   </fieldset>

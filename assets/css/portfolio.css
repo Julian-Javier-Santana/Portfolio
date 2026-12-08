@@ -159,6 +159,17 @@ p+p{margin-top:16px}
   color: var(--muted);
   font-weight: 400;
 }
+.height-sweep-plot {
+  max-width: 48rem;
+  margin-block: 1rem 1.5rem;
+}
+.height-sweep-table {
+  min-width: 42rem;
+}
+.height-sweep-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 .force-transcription h3,
 .force-transcription > details,
 .force-transcription details p {
