@@ -30,6 +30,8 @@ method_steps:
     Then, I prompted an LLM to create a simple Python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height, as well as a table displaying the calculated properties of the members at the location of minimum weight. The inputs for this Python script are E, ρ, g, and σ_y. I also input the tensions of each member as a function of height, as well as length of each member as a function of height. I verified the results of the AI by running the calculations for the output minimum height myself. I did not include member DG, as without considering self-weight, DG is a zero-force member.
   - >-
     Then, I considered that deflection may be a relevant failure mode, potentially changing the diameter of the rods–potentially changing the ideal height. I performed unit load analysis on pin C (because loading is symmetrical, deflection at C is the same as at point E) and on point D. I found both are well below 25 mm, so deflection is not currently relevant to the height analysis. I calculated the virtual force ratio for each member individually and used a spreadsheet to bulk calculate deflections.
+  - >-
+    I then moved on to comparing cross-section designs. I considered both square and circular cross-sections, as both shapes distribute mass far from the bending axes, maximizing moment of inertia per unit area–a proxy for mass.
 ---
 
 My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, made of Carbon Fiber Reinforced Polymer (CFRP) members. The members in tension are solid rods and the members in compression are square tubes.
@@ -309,6 +311,22 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             </figure>
           </section>
           {%- endfor %}
+        </li>
+        <li class="force-step" id="cross-sections">
+          <p class="method-step-copy">{{ page.method_steps[6] | escape }}</p>
+          <p class="method-step-copy">In order to quickly compare different cross-section shapes, I found a catalogue of ASTM-A500 Steel tubes to compare weight/foot of different cross-section configurations. As moment of inertia is only relevant for the members subject to buckling (the compression members), I calculated the minimum moment of inertia to resist buckling for each member in compression–using material properties of this new steel. I also calculated the minimum area required to resist yielding for each member. Then, I prompted an LLM to convert the brochure values to millimeters and extract all the tubes from the brochure that fulfilled the area and moment of inertia requirements for at least one of my compression members. I then took the data and used Google Sheets to find the tube with the minimum weight/ft of all the tubes that fulfilled the requirements.</p>
+          <details class="llm-prompt">
+            <summary>LLM prompt</summary>
+            <p>&ldquo;Take this brochure of steel tubes and find the tubes that fulfill the area and moment of inertia requirements for at least one of my members. Convert values to millimeters. Note the dimensions, moment of inertia, area, shape, and weight per foot of each tube. Export as csv.&rdquo;</p>
+          </details>
+          <p class="method-step-copy">The tube with the minimum weight turned out to be square, with a width of 50.8 mm and a wall thickness of 2.11 mm. That result led me to decide to make my final cross-section a thin-walled square. Of all the tubes that met the design requirements, the lightest tube was that which minimized wall-thickness, placing the cross-sectional area furthest from the bending axis.</p>
+          <figure class="unit-load-spreadsheet">
+            <a href="{{ '/assets/pratt-truss/a500-tube-comparison.png' | relative_url }}" aria-label="Open the full-size tube comparison spreadsheet">
+              <img src="{{ '/assets/pratt-truss/a500-tube-comparison.png' | relative_url }}" alt="Original spreadsheet comparing ASTM A500 Grade C steel tubes. The formula bar shows MINIFS and the result is a square tube, 50.8 mm wide with a 2.11 mm nominal wall, at 2.11 lb/ft." width="1667" height="986" loading="lazy">
+            </a>
+            <figcaption>ASTM A500 Grade C tube comparison</figcaption>
+          </figure>
+          <p><a href="https://steeltubeinstitute.org/wp-content/uploads/2020/05/STI-Brochure-V3-HSS-Dimensions-Section-Properties-A500-Brochure.pdf">Steel Tube Institute ASTM A500 catalogue</a></p>
         </li>
       </ol>
       <details>
