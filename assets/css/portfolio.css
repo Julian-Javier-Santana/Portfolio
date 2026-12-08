@@ -170,6 +170,12 @@ p+p{margin-top:16px}
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.layout-result-table {
+  max-width: 36rem;
+}
+.layout-result-table td {
+  font-variant-numeric: tabular-nums;
+}
 .unit-load-diagram,
 .unit-load-details {
   margin-block: 1rem;

@@ -24,6 +24,11 @@ def section_at_height(height):
         ("DF", diagonal, 1875 * diagonal / height),
         ("FG", 3, -22500 / height),
     )
+    return size_members(members)
+
+
+def size_members(members):
+    """Size solid steel rods from lengths (m) and signed axial forces (N)."""
     rows = []
     for member, length, force in members:
         design_force = SAFETY_FACTOR * abs(force)

@@ -1,0 +1,231 @@
+[
+  {
+    "name": "4-panel Pratt",
+    "height_m": 2.244,
+    "weight_kN": 2.6497,
+    "members": [
+      {
+        "member": "AF",
+        "length_m": 3.7464030749506922,
+        "force_kN": -9.391050488679877,
+        "buckling_mm": 40.61330975250233,
+        "yield_mm": 9.780411790427515,
+        "diameter_mm": 40.61330975250233,
+        "weight_N": 374.2249188782963
+      },
+      {
+        "member": "AC",
+        "length_m": 3,
+        "force_kN": 7.5200534759358275,
+        "buckling_mm": null,
+        "yield_mm": 8.752064654278835,
+        "diameter_mm": 8.752064654278835,
+        "weight_N": 13.916298128342246
+      },
+      {
+        "member": "CD",
+        "length_m": 3,
+        "force_kN": 7.5200534759358275,
+        "buckling_mm": null,
+        "yield_mm": 8.752064654278835,
+        "diameter_mm": 8.752064654278835,
+        "weight_N": 13.916298128342246
+      },
+      {
+        "member": "CF",
+        "length_m": 2.244,
+        "force_kN": 3.75,
+        "buckling_mm": null,
+        "yield_mm": 6.180387232371033,
+        "diameter_mm": 6.180387232371033,
+        "weight_N": 5.190816312000001
+      },
+      {
+        "member": "DF",
+        "length_m": 3.7464030749506922,
+        "force_kN": 3.130350162893292,
+        "buckling_mm": null,
+        "yield_mm": 5.646723379988715,
+        "diameter_mm": 5.646723379988715,
+        "weight_N": 7.2341741987807495
+      },
+      {
+        "member": "FG",
+        "length_m": 3,
+        "force_kN": -10.026737967914437,
+        "buckling_mm": 36.94308274936331,
+        "yield_mm": 10.10601376822579,
+        "diameter_mm": 36.94308274936331,
+        "weight_N": 247.95276461715576
+      }
+    ]
+  },
+  {
+    "name": "6-panel Pratt",
+    "height_m": 2.0,
+    "weight_kN": 2.0632,
+    "members": [
+      {
+        "member": "AH",
+        "length_m": 2.8284271247461903,
+        "force_kN": -8.838834764831844,
+        "buckling_mm": 34.75792481961875,
+        "yield_mm": 9.488499966575889,
+        "diameter_mm": 34.75792481961875,
+        "weight_N": 206.9350743023816
+      },
+      {
+        "member": "AC",
+        "length_m": 2,
+        "force_kN": 6.25,
+        "buckling_mm": null,
+        "yield_mm": 7.978845608028654,
+        "diameter_mm": 7.978845608028654,
+        "weight_N": 7.71066
+      },
+      {
+        "member": "CH",
+        "length_m": 2.0,
+        "force_kN": 2.5,
+        "buckling_mm": null,
+        "yield_mm": 5.046265044040321,
+        "diameter_mm": 5.046265044040321,
+        "weight_N": 3.084264
+      },
+      {
+        "member": "CD",
+        "length_m": 2,
+        "force_kN": 6.25,
+        "buckling_mm": null,
+        "yield_mm": 7.978845608028654,
+        "diameter_mm": 7.978845608028654,
+        "weight_N": 7.71066
+      },
+      {
+        "member": "DH",
+        "length_m": 2.8284271247461903,
+        "force_kN": 5.303300858899107,
+        "buckling_mm": null,
+        "yield_mm": 7.349760470207609,
+        "diameter_mm": 7.349760470207609,
+        "weight_N": 9.252792000000001
+      },
+      {
+        "member": "HI",
+        "length_m": 2,
+        "force_kN": -10.0,
+        "buckling_mm": 30.1437713460103,
+        "yield_mm": 10.092530088080641,
+        "diameter_mm": 30.1437713460103,
+        "weight_N": 110.05419565963622
+      },
+      {
+        "member": "DI",
+        "length_m": 2.0,
+        "force_kN": -1.25,
+        "buckling_mm": 17.9235936788453,
+        "yield_mm": 3.568248232305542,
+        "diameter_mm": 17.9235936788453,
+        "weight_N": 38.91003402447994
+      },
+      {
+        "member": "DE",
+        "length_m": 2,
+        "force_kN": 10.0,
+        "buckling_mm": null,
+        "yield_mm": 10.092530088080641,
+        "diameter_mm": 10.092530088080641,
+        "weight_N": 12.337056
+      },
+      {
+        "member": "EI",
+        "length_m": 2.8284271247461903,
+        "force_kN": 1.767766952966369,
+        "buckling_mm": null,
+        "yield_mm": 4.243386185953634,
+        "diameter_mm": 4.243386185953634,
+        "weight_N": 3.084264000000001
+      },
+      {
+        "member": "IJ",
+        "length_m": 2,
+        "force_kN": -11.25,
+        "buckling_mm": 31.044574905980426,
+        "yield_mm": 10.704744696916627,
+        "diameter_mm": 31.044574905980426,
+        "weight_N": 116.73010207343981
+      }
+    ]
+  },
+  {
+    "name": "4-panel Howe",
+    "height_m": 2.0,
+    "weight_kN": 3.3651,
+    "members": [
+      {
+        "member": "AF",
+        "length_m": 3.605551275463989,
+        "force_kN": -10.140612962242468,
+        "buckling_mm": 40.61481495339278,
+        "yield_mm": 10.16323941718627,
+        "diameter_mm": 40.61481495339278,
+        "weight_N": 360.1820525852145
+      },
+      {
+        "member": "AC",
+        "length_m": 3,
+        "force_kN": 8.4375,
+        "buckling_mm": null,
+        "yield_mm": 9.27058084855655,
+        "diameter_mm": 9.27058084855655,
+        "weight_N": 15.6140865
+      },
+      {
+        "member": "CF",
+        "length_m": 2.0,
+        "force_kN": 5.625,
+        "buckling_mm": null,
+        "yield_mm": 7.56939756606048,
+        "diameter_mm": 7.56939756606048,
+        "weight_N": 6.939594
+      },
+      {
+        "member": "FG",
+        "length_m": 3,
+        "force_kN": -8.4375,
+        "buckling_mm": 35.383163789171796,
+        "yield_mm": 9.27058084855655,
+        "diameter_mm": 35.383163789171796,
+        "weight_N": 227.4552760093863
+      },
+      {
+        "member": "CG",
+        "length_m": 3.605551275463989,
+        "force_kN": -3.38020432074749,
+        "buckling_mm": 30.86058576772376,
+        "yield_mm": 5.8677490133511085,
+        "diameter_mm": 30.86058576772376,
+        "weight_N": 207.95120501734553
+      },
+      {
+        "member": "CD",
+        "length_m": 3,
+        "force_kN": 11.25,
+        "buckling_mm": null,
+        "yield_mm": 10.704744696916627,
+        "diameter_mm": 10.704744696916627,
+        "weight_N": 20.818782
+      },
+      {
+        "member": "DG",
+        "length_m": 2.0,
+        "force_kN": 3.75,
+        "buckling_mm": null,
+        "yield_mm": 6.180387232371033,
+        "diameter_mm": 6.180387232371033,
+        "weight_N": 4.626396,
+        "copies": 2
+      }
+    ]
+  }
+]

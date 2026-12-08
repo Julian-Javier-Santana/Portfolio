@@ -32,6 +32,8 @@ method_steps:
     Then, I considered that deflection may be a relevant failure mode, potentially changing the diameter of the rods–potentially changing the ideal height. I performed unit load analysis on pin C (because loading is symmetrical, deflection at C is the same as at point E) and on point D. I found both are well below 25 mm, so deflection is not currently relevant to the height analysis. I calculated the virtual force ratio for each member individually and used a spreadsheet to bulk calculate deflections.
   - >-
     I then moved on to comparing cross-section designs. I considered both square and circular cross-sections, as both shapes distribute mass far from the bending axes, maximizing moment of inertia per unit area–a proxy for mass.
+  - >-
+    Next, I began looking into multiple truss layouts. As I wanted to minimize the amount of designs I would have to analyze, I began looking for established results. In a master’s thesis on steel truss optimization, Victor Andersson and Cecilia Hillberg found that a Pratt truss was the lightest of the layouts they tested at a 10 m span. Their Howe design was only 4% heavier, so I decided to analyze it as well. First, I calculated the tensions in each member as a function of height, using the same material and cross-section design as I did for the initial, four panel Pratt truss. Then, reusing my equation for weight as a function of height, I put each result into my Python script.
 ---
 
 My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, made of Carbon Fiber Reinforced Polymer (CFRP) members. The members in tension are solid rods and the members in compression are square tubes.
@@ -327,6 +329,57 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             <figcaption>ASTM A500 Grade C tube comparison</figcaption>
           </figure>
           <p><a href="https://steeltubeinstitute.org/wp-content/uploads/2020/05/STI-Brochure-V3-HSS-Dimensions-Section-Properties-A500-Brochure.pdf">Steel Tube Institute ASTM A500 catalogue</a></p>
+        </li>
+        <li class="force-step" id="layout-comparison">
+          <p class="method-step-copy">{{ page.method_steps[7] | escape }}</p>
+          <p><a href="https://publications.lib.chalmers.se/records/fulltext/255634/255634.pdf#page=60">Andersson and Hillberg thesis, §6.2</a></p>
+          <div class="unit-pin-diagrams">
+            <figure>
+              <img src="{{ '/assets/pratt-truss/six-panel-pratt-sketch.png' | relative_url }}" alt="Original six-panel Pratt truss sketch showing the 12 m span and coordinate axes." width="916" height="932" loading="lazy">
+              <figcaption>Six-panel Pratt</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ '/assets/pratt-truss/four-panel-howe-sketch.png' | relative_url }}" alt="Original four-panel Howe overview sketch showing the 12 m span, reactions, and coordinate axes." width="922" height="872" loading="lazy">
+              <figcaption>Four-panel Howe overview</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ '/assets/pratt-truss/howe-pin-c.png' | relative_url }}" alt="Original Howe joint C sketch showing diagonal CG." width="617" height="610" loading="lazy">
+              <figcaption>Howe pin C</figcaption>
+            </figure>
+          </div>
+          <p><a href="{{ '/assets/pratt-truss/layout-comparison-notes.pdf' | relative_url }}">Original layout and force calculations (PDF)</a></p>
+          <h3>LLM output</h3>
+          <p class="calculation-note">Preliminary ASTM A36 steel trial with solid circular sections, a safety factor of 2, and heights tested from 2 to 3 m. Weight covers both longitudinal trusses. Member-force calculations use pedestrian loading.</p>
+          <figure class="height-sweep-plot">
+            <img src="{{ '/assets/pratt-truss/layout-comparison.png' | relative_url }}" alt="Member weight versus height for the four-panel Pratt, six-panel Pratt, and four-panel Howe. The six-panel Pratt is lightest over the tested range." width="1440" height="810" loading="lazy">
+          </figure>
+          <div class="table-scroll" role="region" aria-label="Minimum tested weight by truss layout" tabindex="0">
+            <table class="layout-result-table">
+              <caption>Lowest tested weight by layout</caption>
+              <thead><tr><th scope="col">Layout</th><th scope="col">Height (m)</th><th scope="col">Weight (kN)</th></tr></thead>
+              <tbody>
+              {%- for result in site.data.pratt_truss_layout_comparison %}
+                <tr><th scope="row">{{ result.name }}</th><td>{{ result.height_m }}</td><td>{{ result.weight_kN }}</td></tr>
+              {%- endfor %}
+              </tbody>
+            </table>
+          </div>
+          {%- for result in site.data.pratt_truss_layout_comparison %}
+          <details class="unit-load-details">
+            <summary>{{ result.name }} member sizes</summary>
+            <div class="table-scroll" role="region" aria-label="{{ result.name }} member sizes" tabindex="0">
+              <table class="layout-result-table">
+                <thead><tr><th scope="col">Member</th><th scope="col">Length (m)</th><th scope="col">Force (kN)</th><th scope="col">Diameter (mm)</th></tr></thead>
+                <tbody>
+                {%- for member in result.members %}
+                  <tr><th scope="row">{{ member.member }}</th><td>{{ member.length_m | round: 3 }}</td><td>{{ member.force_kN | round: 3 }}</td><td>{{ member.diameter_mm | round: 2 }}</td></tr>
+                {%- endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          {%- endfor %}
+          <p><a href="{{ '/assets/pratt-truss/layout_comparison.py' | relative_url }}" download>Download comparison script</a> · <a href="{{ '/assets/pratt-truss/height_sweep.py' | relative_url }}" download>Download shared sizing script</a></p>
         </li>
       </ol>
       <details>
