@@ -130,6 +130,9 @@ p+p{margin-top:16px}
   color: var(--muted);
   font-size: .875rem;
 }
+.force-transcription h3 + .truss-fbd {
+  margin-top: .75rem;
+}
 .force-step {
   margin-top: 1.5rem;
   padding-top: 1.5rem;

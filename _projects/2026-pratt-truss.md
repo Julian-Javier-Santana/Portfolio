@@ -22,7 +22,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
 <section id="method" class="truss-method" aria-labelledby="method-heading">
   <h2 id="method-heading">Method</h2>
   <ol>
-    <li>Drew initial free body diagram, solved for distributed load, found reactions at supports.</li>
+    <li>Drew initial free body diagram, solved for distributed load, found reactions at supports. For the reactions, I included the self-weight of the truss, but for the initial method of joints analysis, I ignored the self-weight of the truss on the other pins for simplicity.</li>
     <li>My next step was creating an arbitrary design–from later research, I found this to be a 4-panel Pratt truss. My first step in analyzing this arbitrary design was to determine the force at each bottom pin due to the 30 kN applied load, w. I first divided the applied load by two, as I was only analyzing one side of the truss. Then, since the load is applied evenly across the truss, I modeled each 3m segment as receiving 3.75 kN of applied load. Lastly, I modeled each pin as receiving ½ of the applied load of each adjacent 3m segment. Thus, force on pins C, D, and E due to applied load is 3.75 kN, and force on pins A and B due to applied load is 1.875 kN.</li>
   </ol>
   <fieldset id="force-work" class="force-work">
@@ -66,13 +66,17 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
     </div>
     <div class="force-transcription">
       <figure class="truss-fbd">
-        <img src="{{ '/assets/pratt-truss/initial-fbd.png' | relative_url }}" alt="Hand-drawn free-body diagram with uniform load w over the 12 m span, pin A and roller B." width="1180" height="498">
+        <img src="{{ '/assets/pratt-truss/initial-fbd.png' | relative_url }}?v=axes" alt="Hand-drawn free-body diagram with coordinate axes, uniform load w over the 12 m span, pin A and roller B." width="1380" height="870">
         <figcaption>Initial free-body diagram</figcaption>
       </figure>
       <p><strong>Extracted from the handwritten work by AI for legibility.</strong></p>
       <h3>Solve for <i>w</i></h3>
       <p class="equation"><i>w</i>(12 m) = 30 kN<br><i>w</i> = 30 kN / 12 m = 2.5 kN/m</p>
       <h3>Find reactions at supports</h3>
+      <figure class="truss-fbd">
+        <img src="{{ '/assets/pratt-truss/support-reactions-fbd.png' | relative_url }}" alt="Hand-drawn support reaction diagram with coordinate axes, reactions at A and B, and 30 kN plus truss self-weight at midspan." width="1422" height="928" loading="lazy">
+        <figcaption>Support reaction free-body diagram</figcaption>
+      </figure>
       <p class="equation">30 kN + <i>W</i><sub>t</sub> at 6 m<br><i>W</i><sub>t</sub> = self-weight of truss</p>
       <p class="equation">&Sigma;<i>F</i><sub>x</sub> = 0 &rarr; <i>A</i><sub>x</sub> = 0<br>
         &Sigma;<i>F</i><sub>y</sub> = 0, with <i>A</i><sub>y</sub> = <i>B</i><sub>y</sub> by symmetry<br>
@@ -81,7 +85,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
       </p>
       <section class="force-step" aria-labelledby="pin-forces-heading">
         <figure class="truss-fbd">
-          <img src="{{ '/assets/pratt-truss/four-panel-fbd.png' | relative_url }}" alt="Hand-drawn four-panel Pratt truss with four 3 m segments and a 15 kN load for one side." width="1390" height="806" loading="lazy">
+          <img src="{{ '/assets/pratt-truss/four-panel-fbd.png' | relative_url }}?v=axes" alt="Hand-drawn four-panel Pratt truss with coordinate axes, four 3 m segments and a 15 kN load for one side." width="1450" height="1013" loading="lazy">
           <figcaption>Four-panel Pratt truss</figcaption>
         </figure>
         <h3 id="pin-forces-heading">Force at each pin</h3>
