@@ -408,6 +408,24 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         </li>
         <li class="force-step" id="material-selection">
           <p class="method-step-copy">Based on the Python results, I concluded that my truss should use the six-panel Pratt design at a height of two meters. After deciding on layout, I moved on to material choice. My first step was determining what was driving the mass. I found that to resist buckling, the mass is driven by ρ/√E. To resist yielding, mass is driven by ρ/σ<sub>y</sub>. To resist deflection, the bars need to be optimized for stiffness per unit mass, or E/ρ. However, total deflection is driven by all the bars simultaneously, so I will revisit this calculation.</p>
+          <details class="unit-load-details" id="mass-scaling">
+            <summary>Mass-scaling calculations</summary>
+            <p><a href="{{ '/assets/pratt-truss/mass-scaling-notes.pdf' | relative_url }}">Original handwritten notes (PDF)</a></p>
+            <div class="layout-pin-pages">
+              <a href="{{ '/assets/pratt-truss/mass-scaling-page-1.webp' | relative_url }}" target="_blank" rel="noopener">
+                <img src="{{ '/assets/pratt-truss/mass-scaling-page-1.webp' | relative_url }}" alt="Handwritten buckling calculation relating cross-sectional area to Young’s modulus." width="928" height="1055" loading="lazy">
+              </a>
+              <a href="{{ '/assets/pratt-truss/mass-scaling-page-2.webp' | relative_url }}" target="_blank" rel="noopener">
+                <img src="{{ '/assets/pratt-truss/mass-scaling-page-2.webp' | relative_url }}" alt="Handwritten mass scaling for buckling and the start of the yield calculation." width="928" height="1181" loading="lazy">
+              </a>
+              <a href="{{ '/assets/pratt-truss/mass-scaling-page-3.webp' | relative_url }}" target="_blank" rel="noopener">
+                <img src="{{ '/assets/pratt-truss/mass-scaling-page-3.webp' | relative_url }}" alt="Handwritten yield result and derivation of axial stiffness per unit mass." width="928" height="1181" loading="lazy">
+              </a>
+              <a href="{{ '/assets/pratt-truss/mass-scaling-page-4.webp' | relative_url }}" target="_blank" rel="noopener">
+                <img src="{{ '/assets/pratt-truss/mass-scaling-page-4.webp' | relative_url }}" alt="Final handwritten label for stiffness per unit mass." width="928" height="140" loading="lazy">
+              </a>
+            </div>
+          </details>
           <p class="method-step-copy">Therefore, any material choice must be both stiff and strong for its weight. After some research and prompting ChatGPT, I found several materials that are stiff, strong, and lightweight: structural steel (baseline), Al 6061-T6, Al 7075-T651, Ti-6Al-4V, Fibrolux CFRP, ZOLTEK PX35 CFRP, and S-200-F beryllium.</p>
           <details class="unit-load-details">
             <summary>LLM prompt</summary>
