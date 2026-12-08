@@ -167,7 +167,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           <p class="method-step-copy">{{ page.method_steps[4] | escape | replace: 'σ_y', '&sigma;<sub>y</sub>' }}</p>
           <details class="llm-prompt">
             <summary>LLM prompt</summary>
-            <p>&ldquo;create a simple python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height(in meters), as well as a table displaying the calculated properties of the members at the location of minimum weight. Sweep heights from 2 to 3 meters. Use values E = 200 Gpa, rho = 7860 kg/m^3, yield strength = 250 Mpa. Attached are images of my truss, my equations for weight, tension, and length of each member as a function of height. Multiply the final number by 4, as my equations are for only half the members of one side of my truss.&rdquo;</p>
+            <p>&ldquo;create a simple python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height(in meters), as well as a table displaying the calculated properties of the members at the location of minimum weight. Test heights from 2 to 3 meters. Use values E = 200 Gpa, rho = 7860 kg/m^3, yield strength = 250 Mpa. Attached are images of my truss, my equations for weight, tension, and length of each member as a function of height. Multiply the final number by 4, as my equations are for only half the members of one side of my truss.&rdquo;</p>
           </details>
           {% assign sweep = site.data.pratt_truss_height_sweep -%}
           <h3 id="height-sweep">LLM output</h3>
