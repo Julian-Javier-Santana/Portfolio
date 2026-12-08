@@ -27,15 +27,17 @@ def section_at_height(height):
     rows = []
     for member, length, force in members:
         design_force = SAFETY_FACTOR * abs(force)
-        buckling = (64 * design_force * length**2 / (pi**3 * E)) ** 0.25
         yielding = sqrt(4 * design_force / (pi * SIGMA_Y))
-        diameter = max(buckling, yielding)
+        buckling = None
+        if force < 0:
+            buckling = (64 * design_force * length**2 / (pi**3 * E)) ** 0.25
+        diameter = max(buckling, yielding) if buckling is not None else yielding
         weight = pi * diameter**2 / 4 * length * RHO * G
         rows.append({
             "member": member,
             "length_m": length,
             "force_kN": force / 1000,
-            "buckling_mm": buckling * 1000,
+            "buckling_mm": buckling * 1000 if buckling is not None else None,
             "yield_mm": yielding * 1000,
             "diameter_mm": diameter * 1000,
             "weight_N": weight,

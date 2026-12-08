@@ -1,60 +1,60 @@
 {
-  "height_m": 2.128,
-  "weight_kN": 5.4034,
+  "height_m": 2.244,
+  "weight_kN": 2.6497,
   "members": [
     {
       "member": "AF",
-      "length_m": 3.6781,
-      "force_kN": -9.7224,
-      "buckling_mm": 40.5917,
-      "yield_mm": 9.9515,
-      "diameter_mm": 40.5917,
-      "weight_N": 367.0113
+      "length_m": 3.7464,
+      "force_kN": -9.3911,
+      "buckling_mm": 40.6133,
+      "yield_mm": 9.7804,
+      "diameter_mm": 40.6133,
+      "weight_N": 374.2249
     },
     {
       "member": "AC",
       "length_m": 3,
-      "force_kN": 7.93,
-      "buckling_mm": 34.8386,
-      "yield_mm": 8.9874,
-      "diameter_mm": 34.8386,
-      "weight_N": 220.5084
+      "force_kN": 7.5201,
+      "buckling_mm": null,
+      "yield_mm": 8.7521,
+      "diameter_mm": 8.7521,
+      "weight_N": 13.9163
     },
     {
       "member": "CD",
       "length_m": 3,
-      "force_kN": 7.93,
-      "buckling_mm": 34.8386,
-      "yield_mm": 8.9874,
-      "diameter_mm": 34.8386,
-      "weight_N": 220.5084
+      "force_kN": 7.5201,
+      "buckling_mm": null,
+      "yield_mm": 8.7521,
+      "diameter_mm": 8.7521,
+      "weight_N": 13.9163
     },
     {
       "member": "CF",
-      "length_m": 2.128,
+      "length_m": 2.244,
       "force_kN": 3.75,
-      "buckling_mm": 24.3319,
+      "buckling_mm": null,
       "yield_mm": 6.1804,
-      "diameter_mm": 24.3319,
-      "weight_N": 76.2967
+      "diameter_mm": 6.1804,
+      "weight_N": 5.1908
     },
     {
       "member": "DF",
-      "length_m": 3.6781,
-      "force_kN": 3.2408,
-      "buckling_mm": 30.843,
-      "yield_mm": 5.7455,
-      "diameter_mm": 30.843,
-      "weight_N": 211.8941
+      "length_m": 3.7464,
+      "force_kN": 3.1304,
+      "buckling_mm": null,
+      "yield_mm": 5.6467,
+      "diameter_mm": 5.6467,
+      "weight_N": 7.2342
     },
     {
       "member": "FG",
       "length_m": 3,
-      "force_kN": -10.5733,
-      "buckling_mm": 37.4366,
-      "yield_mm": 10.3778,
-      "diameter_mm": 37.4366,
-      "weight_N": 254.6212
+      "force_kN": -10.0267,
+      "buckling_mm": 36.9431,
+      "yield_mm": 10.106,
+      "diameter_mm": 36.9431,
+      "weight_N": 247.9528
     }
   ]
 }

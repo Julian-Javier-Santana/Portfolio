@@ -23,7 +23,7 @@ method_steps:
   - >-
     I then found the force in each member in terms of height. At pins A and B, I used half of the support reactions, as I was only analyzing one side of the truss. Again, I ignored the self-weight of the truss. I only analyzed half the pins because the loading is symmetric. Therefore, the pin and member results can be applied to their mirrored counterparts.
   - >-
-    Next, I determined the weight of the truss as a function of height. For this initial analysis, I chose a placeholder material of ASTM-A36 structural steel from the textbook. I found its material properties and assumed a solid, circular cross-section. For each member, I derived an equation for its minimum diameter given its internal force as a function of height to resist buckling and an equation for the minimum diameter as a function of height to resist yield due to tension. Then, based on whichever diameter was larger, I derived an equation for the weight of the member as a function of height, using density, diameter as a function of height, acceleration due to gravity, and length as a function of height.
+    Next, I determined the weight of the truss as a function of height. For this initial analysis, I chose a placeholder material of ASTM-A36 structural steel from the textbook. I found its material properties and assumed a solid, circular cross-section. I checked yielding for every member and applied buckling only to members in compression. For tension members, I used the minimum diameter required to resist yielding. For compression members, I used the larger of the two minimum diameters. Then, I derived an equation for the weight of the member as a function of height, using density, diameter as a function of height, acceleration due to gravity, and length as a function of height.
   - >-
     Then, I prompted an LLM to create a simple Python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height, as well as a table displaying the calculated properties of the members at the location of minimum weight. The inputs for this Python script are E, ρ, g, and σ_y. I also input the tensions of each member as a function of height, as well as length of each member as a function of height. I verified the results of the AI by running the calculations for the output minimum height myself. I did not include member DG, as without considering self-weight, DG is a zero-force member.
 ---
@@ -157,9 +157,10 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           <p class="method-step-copy">{{ page.method_steps[3] | escape }}</p>
           <h3>Minimum diameter and member weight</h3>
           <p class="equation"><i>E</i> = 200 GPa<br>&rho; = 7860 kg/m&sup3;<br><i>g</i> = 9.81 m/s&sup2;<br>&sigma;<sub>y</sub> = 250 MPa<br><i>n</i> = 2</p>
-          <p class="equation"><i>d</i><sub>buckling</sub> = [128|<i>F</i>(<i>h</i>)|<i>L</i>(<i>h</i>)&sup2; / (&pi;&sup3;<i>E</i>)]<sup>1/4</sup><br>
+          <p class="equation"><i>d</i><sub>buckling</sub> = [128|<i>F</i>(<i>h</i>)|<i>L</i>(<i>h</i>)&sup2; / (&pi;&sup3;<i>E</i>)]<sup>1/4</sup> (compression only)<br>
             <i>d</i><sub>yield</sub> = [8|<i>F</i>(<i>h</i>)| / (&pi;&sigma;<sub>y</sub>)]<sup>1/2</sup><br>
-            <i>d</i>(<i>h</i>) = max(<i>d</i><sub>buckling</sub>, <i>d</i><sub>yield</sub>)<br>
+            <i>d</i>(<i>h</i>) = <i>d</i><sub>yield</sub> (tension)<br>
+            <i>d</i>(<i>h</i>) = max(<i>d</i><sub>buckling</sub>, <i>d</i><sub>yield</sub>) (compression)<br>
             <i>W</i>(<i>h</i>) = [&pi;<i>d</i>(<i>h</i>)&sup2; / 4] <i>L</i>(<i>h</i>) &rho;<i>g</i>
           </p>
         </li>
@@ -167,14 +168,14 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           <p class="method-step-copy">{{ page.method_steps[4] | escape | replace: 'σ_y', '&sigma;<sub>y</sub>' }}</p>
           <details class="llm-prompt">
             <summary>LLM prompt</summary>
-            <p>&ldquo;create a simple python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height(in meters), as well as a table displaying the calculated properties of the members at the location of minimum weight. Test heights from 2 to 3 meters. Use values E = 200 Gpa, rho = 7860 kg/m^3, yield strength = 250 Mpa. Attached are images of my truss, my equations for weight, tension, and length of each member as a function of height. Multiply the final number by 4, as my equations are for only half the members of one side of my truss.&rdquo;</p>
+            <p>&ldquo;create a simple python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height(in meters), as well as a table displaying the calculated properties of the members at the location of minimum weight. Test heights from 2 to 3 meters. Apply buckling only to members in compression. Use values E = 200 Gpa, rho = 7860 kg/m^3, yield strength = 250 Mpa. Attached are images of my truss, my equations for weight, tension, and length of each member as a function of height. Multiply the final number by 4, as my equations are for only half the members of one side of my truss.&rdquo;</p>
           </details>
           {% assign sweep = site.data.pratt_truss_height_sweep -%}
           <h3 id="height-sweep">LLM output</h3>
           <p><strong>Minimum sampled weight: {{ sweep.weight_kN }} kN at {{ sweep.height_m }} m.</strong></p>
-          <p class="calculation-note">ASTM A36 steel trial. Heights sampled every 0.001 m from 2.000 to 3.000 m. The script uses the larger of the two diameter estimates for each listed member and multiplies their total weight by four.</p>
+          <p class="calculation-note">Preliminary ASTM A36 steel trial. Heights sampled every 0.001 m from 2.000 to 3.000 m. The script checks yielding for all listed members and buckling for members in compression. It multiplies the listed weights by four.</p>
           <figure class="height-sweep-plot">
-            <img src="{{ '/assets/pratt-truss/height-sweep.png' | relative_url }}" alt="Weight versus height from 2 to 3 meters for the four-panel steel truss, with a minimum of 5.403 kN at 2.128 m." width="1440" height="810" loading="lazy">
+            <img src="{{ '/assets/pratt-truss/height-sweep.png' | relative_url }}?v=compression-only" alt="Weight versus height from 2 to 3 meters for the four-panel steel truss, with a minimum of 2.650 kN at 2.244 m." width="1440" height="810" loading="lazy">
           </figure>
           <div class="table-scroll" role="region" aria-label="Member properties at minimum sampled weight" tabindex="0">
             <table class="height-sweep-table">
@@ -182,13 +183,13 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
               <thead><tr><th scope="col">Member</th><th scope="col">Length (m)</th><th scope="col">Force (kN)</th><th scope="col">Buckling diameter (mm)</th><th scope="col">Yield diameter (mm)</th><th scope="col">Selected diameter (mm)</th><th scope="col">Weight (N)</th></tr></thead>
               <tbody>
               {%- for row in sweep.members %}
-                <tr><th scope="row">{{ row.member }}</th><td>{{ row.length_m | round: 3 }}</td><td>{{ row.force_kN | round: 3 }}</td><td>{{ row.buckling_mm | round: 2 }}</td><td>{{ row.yield_mm | round: 2 }}</td><td>{{ row.diameter_mm | round: 2 }}</td><td>{{ row.weight_N | round: 2 }}</td></tr>
+                <tr><th scope="row">{{ row.member }}</th><td>{{ row.length_m | round: 3 }}</td><td>{{ row.force_kN | round: 3 }}</td><td>{% if row.buckling_mm %}{{ row.buckling_mm | round: 2 }}{% else %}&mdash;{% endif %}</td><td>{{ row.yield_mm | round: 2 }}</td><td>{{ row.diameter_mm | round: 2 }}</td><td>{{ row.weight_N | round: 2 }}</td></tr>
               {%- endfor %}
               </tbody>
             </table>
           </div>
           <p class="calculation-note">Positive force is tension. Negative force is compression. The total covers the six listed members and their counterparts.</p>
-          <p><a href="{{ '/assets/pratt-truss/height_sweep.py' | relative_url }}" download>Download Python script</a></p>
+          <p><a href="{{ '/assets/pratt-truss/height_sweep.py' | relative_url }}?v=compression-only" download>Download Python script</a></p>
         </li>
       </ol>
       <details>
