@@ -1,0 +1,248 @@
+[
+  {
+    "pin": "C",
+    "rows": [
+      {
+        "member": "AF",
+        "force": -9.391,
+        "ratio": -1.25,
+        "diameter": 40.61,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 0.16974765
+      },
+      {
+        "member": "AC",
+        "force": 7.52,
+        "ratio": 1,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 1.8758716166
+      },
+      {
+        "member": "CF",
+        "force": 3.75,
+        "ratio": 1,
+        "diameter": 6.18,
+        "length": 2.244,
+        "modulus": 200,
+        "delta": 1.4026757639
+      },
+      {
+        "member": "CD",
+        "force": 7.52,
+        "ratio": 1,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 1.8758716166
+      },
+      {
+        "member": "DF",
+        "force": 3.13,
+        "ratio": -0.42,
+        "diameter": 5.65,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": -0.9820749382
+      },
+      {
+        "member": "FG",
+        "force": -10.027,
+        "ratio": -0.66,
+        "diameter": 36.94,
+        "length": 3,
+        "modulus": 200,
+        "delta": 0.0926237897
+      },
+      {
+        "member": "GH",
+        "force": -10.027,
+        "ratio": -0.66,
+        "diameter": 36.94,
+        "length": 3,
+        "modulus": 200,
+        "delta": 0.0926237897
+      },
+      {
+        "member": "DH",
+        "force": 3.13,
+        "ratio": 0.42,
+        "diameter": 5.65,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 0.9820749382
+      },
+      {
+        "member": "DE",
+        "force": 7.52,
+        "ratio": 0.33,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 0.6190376335
+      },
+      {
+        "member": "BH",
+        "force": -9.391,
+        "ratio": -0.42,
+        "diameter": 40.61,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 0.0570352104
+      },
+      {
+        "member": "HE",
+        "force": 3.75,
+        "ratio": 0,
+        "diameter": 6.18,
+        "length": 2.244,
+        "modulus": 200,
+        "delta": 0.0
+      },
+      {
+        "member": "GD",
+        "force": 0,
+        "ratio": 0,
+        "diameter": 6.18,
+        "length": 2.244,
+        "modulus": 200,
+        "delta": 0.0
+      },
+      {
+        "member": "EB",
+        "force": 7.52,
+        "ratio": 0.33,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 0.6190376335
+      }
+    ],
+    "total": 6.804524704
+  },
+  {
+    "pin": "D",
+    "rows": [
+      {
+        "member": "AF",
+        "force": -9.391,
+        "ratio": -0.83,
+        "diameter": 40.61,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 0.1127124396
+      },
+      {
+        "member": "AC",
+        "force": 7.52,
+        "ratio": 0.66,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 1.238075267
+      },
+      {
+        "member": "CF",
+        "force": 3.75,
+        "ratio": 0,
+        "diameter": 6.18,
+        "length": 2.244,
+        "modulus": 200,
+        "delta": 0.0
+      },
+      {
+        "member": "CD",
+        "force": 7.52,
+        "ratio": 0.66,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 1.238075267
+      },
+      {
+        "member": "DF",
+        "force": 3.13,
+        "ratio": 0.83,
+        "diameter": 5.65,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 1.9407671397
+      },
+      {
+        "member": "FG",
+        "force": -10.027,
+        "ratio": -1.33,
+        "diameter": 36.94,
+        "length": 3,
+        "modulus": 200,
+        "delta": 0.1866509701
+      },
+      {
+        "member": "GH",
+        "force": -10.027,
+        "ratio": -1.33,
+        "diameter": 36.94,
+        "length": 3,
+        "modulus": 200,
+        "delta": 0.1866509701
+      },
+      {
+        "member": "DH",
+        "force": 3.13,
+        "ratio": 0.83,
+        "diameter": 5.65,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 1.9407671397
+      },
+      {
+        "member": "DE",
+        "force": 7.52,
+        "ratio": 0.66,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 1.238075267
+      },
+      {
+        "member": "BH",
+        "force": -9.391,
+        "ratio": -0.83,
+        "diameter": 40.61,
+        "length": 3.746,
+        "modulus": 200,
+        "delta": 0.1127124396
+      },
+      {
+        "member": "HE",
+        "force": 3.75,
+        "ratio": 0,
+        "diameter": 6.18,
+        "length": 2.244,
+        "modulus": 200,
+        "delta": 0.0
+      },
+      {
+        "member": "GD",
+        "force": 0,
+        "ratio": 0,
+        "diameter": 6.18,
+        "length": 2.244,
+        "modulus": 200,
+        "delta": 0.0
+      },
+      {
+        "member": "EB",
+        "force": 7.52,
+        "ratio": 0.66,
+        "diameter": 8.75,
+        "length": 3,
+        "modulus": 200,
+        "delta": 1.238075267
+      }
+    ],
+    "total": 9.432562167
+  }
+]

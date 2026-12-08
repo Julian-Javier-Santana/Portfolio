@@ -170,6 +170,13 @@ p+p{margin-top:16px}
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.unit-load-diagram,
+.unit-load-details {
+  margin-block: 1rem;
+}
+.unit-load-case {
+  margin-block: 1.5rem;
+}
 .force-transcription h3,
 .force-transcription > details,
 .force-transcription details p {

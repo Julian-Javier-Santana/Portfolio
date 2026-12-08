@@ -15,6 +15,8 @@ sections:
     label: Method
   - id: force-work
     label: Force calculations
+  - id: unit-load
+    label: Unit-load analysis
 method_steps:
   - >-
     Drew initial free body diagram, solved for distributed load, found reactions at supports. For the reactions, I included the self-weight of the truss, but for the initial method of joints analysis, I ignored the self-weight of the truss on the other pins for simplicity.
@@ -26,6 +28,8 @@ method_steps:
     Next, I determined the weight of the truss as a function of height. For this initial analysis, I chose a placeholder material of ASTM-A36 structural steel from the textbook. I found its material properties and assumed a solid, circular cross-section. I checked yielding for every member and applied buckling only to members in compression. For tension members, I used the minimum diameter required to resist yielding. For compression members, I used the larger of the two minimum diameters. Then, I derived an equation for the weight of the member as a function of height, using density, diameter as a function of height, acceleration due to gravity, and length as a function of height.
   - >-
     Then, I prompted an LLM to create a simple Python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height, as well as a table displaying the calculated properties of the members at the location of minimum weight. The inputs for this Python script are E, ρ, g, and σ_y. I also input the tensions of each member as a function of height, as well as length of each member as a function of height. I verified the results of the AI by running the calculations for the output minimum height myself. I did not include member DG, as without considering self-weight, DG is a zero-force member.
+  - >-
+    Then, I considered that deflection may be a relevant failure mode, potentially changing the diameter of the rods–potentially changing the ideal height. I performed unit load analysis on pin C (because loading is symmetrical, deflection at C is the same as at point E) and on point D. I found both are well below 25 mm, so deflection is not currently relevant to the height analysis. I calculated the virtual force ratio for each member individually and used a spreadsheet to bulk calculate deflections.
 ---
 
 My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, made of Carbon Fiber Reinforced Polymer (CFRP) members. The members in tension are solid rods and the members in compression are square tubes.
@@ -47,6 +51,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         </div>
         <p class="viewer-status" data-page-status aria-live="polite">Initial free-body diagram</p>
         <a href="{{ '/assets/pratt-truss/drawn-work.pdf' | relative_url }}" target="_blank" rel="noopener">Open full PDF</a>
+        <a href="{{ '/assets/pratt-truss/unit-load-analysis.pdf' | relative_url }}" target="_blank" rel="noopener">Unit-load notes (PDF)</a>
       </div>
       {%- for step in page.method_steps %}
         <p class="viewer-method-step" data-viewer-step="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}><strong>{{ forloop.index }}.</strong> {{ step | escape | replace: 'σ_y', '&sigma;<sub>y</sub>' }}</p>
@@ -190,6 +195,80 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           </div>
           <p class="calculation-note">Positive force is tension. Negative force is compression. The total covers the six listed members and their counterparts.</p>
           <p><a href="{{ '/assets/pratt-truss/height_sweep.py' | relative_url }}?v=compression-only" download>Download Python script</a></p>
+        </li>
+        <li class="force-step" id="unit-load">
+          <p class="method-step-copy">{{ page.method_steps[5] | escape }}</p>
+          <h3>Unit-load analysis</h3>
+          <p><a href="{{ '/assets/pratt-truss/unit-load-analysis.pdf' | relative_url }}">Original handwritten notes (PDF)</a></p>
+          <figure class="truss-fbd unit-load-diagram">
+            <img src="{{ '/assets/pratt-truss/unit-load-real.png' | relative_url }}" alt="Handwritten real-load diagram for one side of the four-panel Pratt truss, with coordinate axes, five pedestrian pin loads, and 7.5 kN reactions at A and B." width="1010" height="803" loading="lazy">
+            <figcaption>Real loading, ignoring self-weight</figcaption>
+          </figure>
+          <p class="equation"><i>h</i> = 2.244 m, <i>E</i> = 200 GPa<br>
+            <i>A</i><sub>i</sub> = &pi;<i>d</i><sub>i</sub>&sup2; / 4<br>
+            <i>n</i><sub>i</sub> = virtual member force / unit load<br>
+            &delta; = &Sigma;<sub>i</sub> <i>n</i><sub>i</sub><i>F</i><sub>i</sub><i>L</i><sub>i</sub> / (<i>E</i><i>A</i><sub>i</sub>)
+          </p>
+          {%- for case in site.data.pratt_truss_unit_load %}
+          <section class="unit-load-case" aria-labelledby="unit-load-{{ case.pin | downcase }}">
+            <h4 id="unit-load-{{ case.pin | downcase }}">Virtual load at {{ case.pin }}</h4>
+            {%- if case.pin == 'C' %}
+            <figure class="truss-fbd">
+              <img src="{{ '/assets/pratt-truss/unit-load-c.png' | relative_url }}" alt="Original diagram of a downward unit load at C, 3 m from support A." width="985" height="586" loading="lazy">
+              <figcaption>Unit load at C</figcaption>
+            </figure>
+            <p class="equation">&Sigma;<i>M</i><sub>A</sub> = 0 &rarr; &minus;1(3 m) + <i>B</i><sub>y</sub>(12 m) = 0 &rarr; <i>B</i><sub>y</sub> = 0.25<br>
+              &Sigma;<i>F</i><sub>y</sub> = 0 &rarr; <i>A</i><sub>y</sub> = 1 &minus; 0.25 = 0.75<br>
+              &Sigma;<i>F</i><sub>x</sub> = 0 &rarr; <i>A</i><sub>x</sub> = 0
+            </p>
+            <details class="unit-load-details">
+              <summary>Member-force calculations for load at C</summary>
+              <p class="equation">A: <i>n</i><sub>AF</sub> = &minus;0.75 / sin &theta; &asymp; &minus;1.25, <i>n</i><sub>AC</sub> = &minus;<i>n</i><sub>AF</sub> cos &theta; &asymp; 1<br>
+                C: <i>n</i><sub>CF</sub> = 1, <i>n</i><sub>CD</sub> = <i>n</i><sub>AC</sub> &asymp; 1<br>
+                F: 0.75 &minus; 1 &minus; <i>n</i><sub>DF</sub> sin &theta; = 0 &rarr; <i>n</i><sub>DF</sub> &asymp; &minus;0.42<br>
+                F: <i>n</i><sub>FG</sub> = (<i>n</i><sub>AF</sub> &minus; <i>n</i><sub>DF</sub>) cos &theta; &asymp; &minus;0.66<br>
+                G: <i>n</i><sub>GH</sub> = <i>n</i><sub>FG</sub> &asymp; &minus;0.66, <i>n</i><sub>GD</sub> = 0<br>
+                D: <i>n</i><sub>DH</sub> = &minus;<i>n</i><sub>DF</sub> &asymp; 0.42, <i>n</i><sub>DE</sub> = <i>n</i><sub>CD</sub> &minus; (<i>n</i><sub>DH</sub> &minus; <i>n</i><sub>DF</sub>) cos &theta; &asymp; 0.33<br>
+                H: <i>n</i><sub>BH</sub> = <i>n</i><sub>DH</sub> + <i>n</i><sub>GH</sub> / cos &theta; &asymp; &minus;0.42, <i>n</i><sub>HE</sub> = 0<br>
+                E: <i>n</i><sub>EB</sub> = <i>n</i><sub>DE</sub> &asymp; 0.33
+              </p>
+            </details>
+            {%- else %}
+            <figure class="truss-fbd">
+              <img src="{{ '/assets/pratt-truss/unit-load-d.png' | relative_url }}" alt="Original diagram of a downward unit load at midspan D, 6 m from each support." width="985" height="810" loading="lazy">
+              <figcaption>Unit load at D</figcaption>
+            </figure>
+            <p class="equation">&Sigma;<i>F</i><sub>x</sub> = 0 &rarr; <i>A</i><sub>x</sub> = 0<br>
+              &Sigma;<i>F</i><sub>y</sub> = 0 &rarr; 2<i>A</i><sub>y</sub> &minus; 1 = 0 &rarr; <i>A</i><sub>y</sub> = <i>B</i><sub>y</sub> = 0.5
+            </p>
+            <details class="unit-load-details">
+              <summary>Member-force calculations for load at D</summary>
+              <p class="equation">A: <i>n</i><sub>AF</sub> = &minus;0.5 / sin &theta; &asymp; &minus;0.83, <i>n</i><sub>AC</sub> = &minus;<i>n</i><sub>AF</sub> cos &theta; &asymp; 0.66<br>
+                C: <i>n</i><sub>CF</sub> = 0, <i>n</i><sub>CD</sub> = <i>n</i><sub>AC</sub> &asymp; 0.66<br>
+                D: &minus;1 + 2<i>n</i><sub>DF</sub> sin &theta; = 0 &rarr; <i>n</i><sub>DF</sub> = <i>n</i><sub>DH</sub> &asymp; 0.83<br>
+                F: <i>n</i><sub>FG</sub> = (<i>n</i><sub>AF</sub> &minus; <i>n</i><sub>DF</sub>) cos &theta; &asymp; &minus;1.33
+              </p>
+            </details>
+            {%- endif %}
+            <p class="equation"><strong>&delta;<sub>{{ case.pin }}</sub> = {{ case.total | round: 3 }} mm downward{% if case.pin == 'C' %} (&delta;<sub>E</sub> = &delta;<sub>C</sub>){% endif %}</strong></p>
+            <details class="unit-load-details">
+              <summary>Spreadsheet calculations for {{ case.pin }}</summary>
+              <div class="table-scroll" role="region" aria-label="Spreadsheet calculations for pin {{ case.pin }}" tabindex="0">
+                <table class="height-sweep-table">
+                  <caption>Transcribed from the spreadsheet screenshot</caption>
+                  <thead><tr><th scope="col">Member</th><th scope="col">Force (kN)</th><th scope="col">Virtual ratio <i>n</i></th><th scope="col">Diameter (mm)</th><th scope="col">Length (m)</th><th scope="col"><i>E</i> (GPa)</th><th scope="col">Contribution (mm)</th></tr></thead>
+                  <tbody>
+                  {%- for row in case.rows %}
+                    <tr><th scope="row">{{ row.member }}</th><td>{{ row.force }}</td><td>{{ row.ratio }}</td><td>{{ row.diameter }}</td><td>{{ row.length }}</td><td>{{ row.modulus }}</td><td>{{ row.delta | round: 6 }}</td></tr>
+                  {%- endfor %}
+                  </tbody>
+                  <tfoot><tr><th scope="row" colspan="6">Sum (mm)</th><td>{{ case.total }}</td></tr></tfoot>
+                </table>
+              </div>
+            </details>
+          </section>
+          {%- endfor %}
+          <p><a href="{{ '/assets/pratt-truss/unit-load-spreadsheet.xlsx' | relative_url }}" download>Download transcribed spreadsheet (XLSX)</a></p>
         </li>
       </ol>
       <details>
