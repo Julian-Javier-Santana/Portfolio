@@ -406,6 +406,22 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           {%- endfor %}
           <p><a href="{{ '/assets/pratt-truss/layout_comparison.py' | relative_url }}" download>Download comparison script</a> · <a href="{{ '/assets/pratt-truss/height_sweep.py' | relative_url }}" download>Download shared sizing script</a></p>
         </li>
+        <li class="force-step" id="material-selection">
+          <p class="method-step-copy">Based on the Python results, I concluded that my truss should use the six-panel Pratt design at a height of two meters. After deciding on layout, I moved on to material choice. My first step was determining what was driving the mass. I found that to resist buckling, the mass is driven by ρ/√E. To resist yielding, mass is driven by ρ/σ<sub>y</sub>. To resist deflection, the bars need to be optimized for stiffness per unit mass, or E/ρ. However, total deflection is driven by all the bars simultaneously, so I will revisit this calculation.</p>
+          <p class="method-step-copy">Therefore, any material choice must be both stiff and strong for its weight. After some research and prompting ChatGPT, I found several materials that are stiff, strong, and lightweight: structural steel (baseline), Al 6061-T6, Al 7075-T651, Ti-6Al-4V, Fibrolux CFRP, ZOLTEK PX35 CFRP, and S-200-F beryllium.</p>
+          <details class="unit-load-details">
+            <summary>LLM prompt</summary>
+            <blockquote>What are some materials that are light, stiff, and strong? I want to minimize the weight of a truss</blockquote>
+          </details>
+          <p class="method-step-copy">For each material, I calculated the mass of each member. For the square tubes in compression, I used the larger width required by buckling and the compressive strength limit. I used solid round rods in tension because the area moment of inertia does not affect their axial strength. For both carbon fiber reinforced materials, I used separate values of E for tension and buckling, based on the manufacturers’ data.</p>
+          <p class="method-step-copy">For every member in compression, the beryllium was the lightest material. For every member in tension, it turned out that the PX35 was the lightest material. However, this test was only useful for determining the most efficient material for mass, not for determining final diameters, as I still have not tested the truss for deflection.</p>
+          <figure class="unit-load-spreadsheet">
+            <a href="{{ '/assets/pratt-truss/material-comparison.png' | relative_url }}" aria-label="Open the full-size material comparison spreadsheet">
+              <img src="{{ '/assets/pratt-truss/material-comparison.png' | relative_url }}" alt="Material comparison spreadsheet with tensile and compressive strength limits and the lightest material for each member." width="1666" height="973" loading="lazy">
+            </a>
+            <figcaption>Material comparison</figcaption>
+          </figure>
+        </li>
       </ol>
       <details>
         <summary>AI disclosure</summary>
