@@ -87,12 +87,6 @@ p+p{margin-top:16px}
 .truss-method h2 {
   margin-bottom: 1rem;
 }
-.truss-method > ol {
-  max-width: 78ch;
-}
-.truss-method > ol li + li {
-  margin-top: .75rem;
-}
 .force-work {
   min-width: 0;
   margin: 1.5rem 0 0;
@@ -121,6 +115,25 @@ p+p{margin-top:16px}
   border: 1px solid var(--line);
   border-radius: 14px;
 }
+.method-steps {
+  margin-block: 1.5rem 0;
+  padding-inline-start: 1.5rem;
+}
+.method-step-copy {
+  max-width: 74ch;
+  margin-bottom: 1rem;
+}
+.method-steps > li::marker {
+  font-weight: 600;
+}
+.viewer-method-step {
+  margin: 0;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  background: #fff;
+}
+.viewer-method-step strong {
+  margin-inline-end: .25rem;
+}
 .truss-fbd {
   max-width: 38rem;
   margin: 0 0 1.5rem;
@@ -133,7 +146,7 @@ p+p{margin-top:16px}
 .force-transcription h3 + .truss-fbd {
   margin-top: .75rem;
 }
-.force-step {
+.force-step + .force-step {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
@@ -141,6 +154,10 @@ p+p{margin-top:16px}
 .force-step h4 {
   margin: 1.5rem 0 .75rem;
   font-size: 1rem;
+}
+.mirrored-pin {
+  color: var(--muted);
+  font-weight: 400;
 }
 .force-transcription h3,
 .force-transcription > details,

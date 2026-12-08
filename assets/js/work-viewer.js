@@ -9,6 +9,7 @@
   const status = viewer.querySelector('[data-page-status]');
   const previous = viewer.querySelector('[data-previous]');
   const next = viewer.querySelector('[data-next]');
+  const methodSteps = viewer.querySelectorAll('[data-viewer-step]');
   let current = 0;
   pages.forEach((page, index) => select.add(new Option(String(index + 1), String(index))));
   function show(index) {
@@ -21,6 +22,9 @@
     openLink.href = page.src;
     select.value = String(current);
     status.textContent = page.label;
+    for (const step of methodSteps) {
+      step.hidden = Number(step.dataset.viewerStep) !== page.step;
+    }
     previous.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     if (current + 1 < pages.length) {
