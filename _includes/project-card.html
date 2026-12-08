@@ -5,5 +5,5 @@
     <p class="eyebrow">{{ p.course }}</p>
     <{{ heading }}>{{ p.title }}</{{ heading }}>
   </div>
-  <div class="project-card-image"><img src="{{ p.image | relative_url }}" alt="{{ p.imagealt | escape }}" width="1648" height="672" loading="lazy"></div>
+  <div class="project-card-image"><img src="{{ p.image | relative_url }}" alt="{{ p.imagealt | escape }}" width="{{ p.image_width | default: 1648 }}" height="{{ p.image_height | default: 672 }}" loading="lazy"></div>
 </a>
