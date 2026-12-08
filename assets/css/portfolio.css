@@ -176,6 +176,16 @@ p+p{margin-top:16px}
 .layout-result-table td {
   font-variant-numeric: tabular-nums;
 }
+.layout-pin-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.layout-pin-pages img {
+  display: block;
+  border: 1px solid var(--line);
+}
 .unit-load-diagram,
 .unit-load-details {
   margin-block: 1rem;

@@ -27,13 +27,13 @@ method_steps:
   - >-
     Next, I determined the weight of the truss as a function of height. For this initial analysis, I chose a placeholder material of ASTM-A36 structural steel from the textbook. I found its material properties and assumed a solid, circular cross-section. I checked yielding for every member and applied buckling only to members in compression. For tension members, I used the minimum diameter required to resist yielding. For compression members, I used the larger of the two minimum diameters. Then, I derived an equation for the weight of the member as a function of height, using density, diameter as a function of height, acceleration due to gravity, and length as a function of height.
   - >-
-    Then, I prompted an LLM to create a simple Python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height, as well as a table displaying the calculated properties of the members at the location of minimum weight. The inputs for this Python script are E, ρ, g, and σ_y. I also input the tensions of each member as a function of height, as well as length of each member as a function of height. I verified the results of the AI by running the calculations for the output minimum height myself. I did not include member DG, as without considering self-weight, DG is a zero-force member.
+    Then, I prompted an LLM to create a simple Python script to calculate the weight of my 4-panel Pratt truss at many different heights to create a graph for my equation of weight as a function of height, as well as a table displaying the calculated properties of the members at the location of minimum weight. The inputs for this Python script are E, ρ, g, and σ_y. I also input the tensions of each member as a function of height, as well as length of each member as a function of height. I also looked over the code to check for mistakes, as it was similar to a project I did in CS1112. I verified the results of the AI by running the calculations for the output minimum height myself. I did not include member DG, as without considering self-weight, DG is a zero-force member.
   - >-
     Then, I considered that deflection may be a relevant failure mode, potentially changing the diameter of the rods–potentially changing the ideal height. I performed unit load analysis on pin C (because loading is symmetrical, deflection at C is the same as at point E) and on point D. I found both are well below 25 mm, so deflection is not currently relevant to the height analysis. I calculated the virtual force ratio for each member individually and used a spreadsheet to bulk calculate deflections.
   - >-
     I then moved on to comparing cross-section designs. I considered both square and circular cross-sections, as both shapes distribute mass far from the bending axes, maximizing moment of inertia per unit area–a proxy for mass.
   - >-
-    Next, I began looking into multiple truss layouts. As I wanted to minimize the amount of designs I would have to analyze, I began looking for established results. In a master’s thesis on steel truss optimization, Victor Andersson and Cecilia Hillberg found that a Pratt truss was the lightest of the layouts they tested at a 10 m span. Their Howe design was only 4% heavier, so I decided to analyze it as well. First, I calculated the tensions in each member as a function of height, using the same material and cross-section design as I did for the initial, four panel Pratt truss. Then, reusing my equation for weight as a function of height, I put each result into my Python script.
+    Next, I began looking into multiple truss layouts. As I wanted to minimize the amount of designs I would have to analyze, I began looking for established results. In a master’s thesis on steel truss optimization, Victor Andersson and Cecilia Hillberg found that a Pratt truss was the lightest of the layouts they tested at a 10 m span. Their Howe design was only 4% heavier, so I decided to analyze it as well. First, I calculated the tensions in each member as a function of height, using the same material and cross-section design as I did for the initial, four panel Pratt truss. Then, reusing my equation for weight as a function of height, I put each result into my Python script. This time, I asked the LLM to plot all three designs on the same graph.
 ---
 
 My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, made of Carbon Fiber Reinforced Polymer (CFRP) members. The members in tension are solid rods and the members in compression are square tubes.
@@ -332,7 +332,10 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         </li>
         <li class="force-step" id="layout-comparison">
           <p class="method-step-copy">{{ page.method_steps[7] | escape }}</p>
-          <p><a href="https://publications.lib.chalmers.se/records/fulltext/255634/255634.pdf#page=60">Andersson and Hillberg thesis, §6.2</a></p>
+          <figure class="truss-fbd">
+            <img src="{{ '/assets/pratt-truss/thesis-figure-6-3.png' | relative_url }}" alt="Mass versus side view area for the Warren, Pratt, and Howe trusses at a 10 m span." width="1240" height="702" loading="lazy">
+            <figcaption>10 m span comparison. <a href="https://odr.chalmers.se/server/api/core/bitstreams/e991a932-b121-4248-a4dd-18d0f0fe152e/content#page=60">Andersson and Hillberg (2018), Figure 6.3</a></figcaption>
+          </figure>
           <div class="unit-pin-diagrams">
             <figure>
               <img src="{{ '/assets/pratt-truss/six-panel-pratt-sketch.png' | relative_url }}" alt="Original six-panel Pratt truss sketch showing the 12 m span and coordinate axes." width="916" height="932" loading="lazy">
@@ -343,10 +346,32 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
               <figcaption>Four-panel Howe overview</figcaption>
             </figure>
             <figure>
-              <img src="{{ '/assets/pratt-truss/howe-pin-c.png' | relative_url }}" alt="Original Howe joint C sketch showing diagonal CG." width="617" height="610" loading="lazy">
-              <figcaption>Howe pin C</figcaption>
+              <img src="{{ '/assets/pratt-truss/four-panel-fbd.png' | relative_url }}?v=axes" alt="Original four-panel Pratt truss sketch with four 3 m segments." width="1450" height="1013" loading="lazy">
+              <figcaption>4-panel Pratt</figcaption>
             </figure>
           </div>
+          <details class="unit-load-details">
+            <summary>6-panel Pratt pin analysis</summary>
+            <div class="layout-pin-pages">
+              {%- for sheet in (3..12) %}
+              {%- assign image_path = '/assets/pratt-truss/layout-pins/page-' | append: sheet | append: '.webp' | relative_url %}
+              <a href="{{ image_path }}" target="_blank" rel="noopener">
+                <img src="{{ image_path }}" alt="Handwritten 6-panel Pratt pin analysis, sheet {{ forloop.index }} of {{ forloop.length }}. Open full size." width="980" height="1268" loading="lazy">
+              </a>
+              {%- endfor %}
+            </div>
+          </details>
+          <details class="unit-load-details">
+            <summary>4-panel Howe pin analysis</summary>
+            <div class="layout-pin-pages">
+              {%- for sheet in (15..20) %}
+              {%- assign image_path = '/assets/pratt-truss/layout-pins/page-' | append: sheet | append: '.webp' | relative_url %}
+              <a href="{{ image_path }}" target="_blank" rel="noopener">
+                <img src="{{ image_path }}" alt="Handwritten 4-panel Howe pin analysis, sheet {{ forloop.index }} of {{ forloop.length }}. Open full size." width="980" height="1268" loading="lazy">
+              </a>
+              {%- endfor %}
+            </div>
+          </details>
           <p><a href="{{ '/assets/pratt-truss/layout-comparison-notes.pdf' | relative_url }}">Original layout and force calculations (PDF)</a></p>
           <h3>LLM output</h3>
           <p class="calculation-note">Preliminary ASTM A36 steel trial with solid circular sections, a safety factor of 2, and heights tested from 2 to 3 m. Weight covers both longitudinal trusses. Member-force calculations use pedestrian loading.</p>
