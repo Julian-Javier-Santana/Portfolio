@@ -115,6 +115,15 @@ p+p{margin-top:16px}
   border: 1px solid var(--line);
   border-radius: 14px;
 }
+.truss-fbd {
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+}
+.truss-fbd figcaption {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
 .force-transcription h3,
 .force-transcription p + details,
 .force-transcription details p {

@@ -26,10 +26,10 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
   </ol>
   <fieldset id="force-work" class="force-work">
     <legend>Force calculations</legend>
-    <input type="radio" name="force-view" id="force-drawn" checked>
-    <label for="force-drawn">Drawn work</label>
-    <input type="radio" name="force-view" id="force-typed">
+    <input type="radio" name="force-view" id="force-typed" checked>
     <label for="force-typed">AI transcription</label>
+    <input type="radio" name="force-view" id="force-drawn">
+    <label for="force-drawn">Full drawn work</label>
     <div class="work-viewer" data-work-viewer>
       <div class="viewer-toolbar">
         <div class="viewer-controls" data-viewer-controls hidden>
@@ -38,6 +38,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           <span>of 3</span>
         </div>
         <p class="viewer-status" data-page-status aria-live="polite">Initial free-body diagram</p>
+        <a href="{{ '/assets/pratt-truss/drawn-work.pdf' | relative_url }}" target="_blank" rel="noopener">Open full PDF</a>
       </div>
       <div class="viewer-stage">
         <a class="viewer-page" data-page-link href="{{ '/assets/pratt-truss/IMG_0067.PNG' | relative_url }}" aria-label="Open original page 1 at full size" target="_blank" rel="noopener">
@@ -61,21 +62,24 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
       </script>
     </div>
     <div class="force-transcription">
+      <figure class="truss-fbd">
+        <img src="{{ '/assets/pratt-truss/initial-fbd.png' | relative_url }}" alt="Hand-drawn free-body diagram with uniform load w over the 12 m span, pin A and roller B." width="1180" height="498">
+        <figcaption>Initial free-body diagram</figcaption>
+      </figure>
       <p><strong>Extracted from the handwritten work by AI for legibility.</strong></p>
       <h3>Solve for <i>w</i></h3>
       <p class="equation"><i>w</i>(12 m) = 30 kN<br><i>w</i> = 30 kN / 12 m = 2.5 kN/m</p>
       <h3>Find reactions at supports</h3>
-      <p>The resultant, 30 kN + <i>W</i><sub>t</sub>, acts at midspan (6 m). <i>W</i><sub>t</sub> is the truss self-weight.</p>
+      <p class="equation">30 kN + <i>W</i><sub>t</sub> at 6 m<br><i>W</i><sub>t</sub> = self-weight of truss</p>
       <p class="equation">&Sigma;<i>F</i><sub>x</sub> = 0 &rarr; <i>A</i><sub>x</sub> = 0<br>
         &Sigma;<i>F</i><sub>y</sub> = 0, with <i>A</i><sub>y</sub> = <i>B</i><sub>y</sub> by symmetry<br>
         2<i>A</i><sub>y</sub> &minus; 30 kN &minus; <i>W</i><sub>t</sub> = 0<br>
         <i>A</i><sub>y</sub> = <i>B</i><sub>y</sub> = 15 kN + <i>W</i><sub>t</sub>/2
       </p>
-      <p><small>The sketch uses the full 30 kN pedestrian load. The assignment specifies splitting that load equally between the two longitudinal trusses for the individual truss analyses.</small></p>
       <details>
         <summary>AI disclosure</summary>
         <p>Prompt excerpt: “Leave my drawing as they are, but feel free to put a toggle for drawn work and Ai legibile for the working out of forces. make sure it is clear the text was extracted by ai.”</p>
-        <p>The AI transcribed the equations above and formatted the page. It reread the screenshots to check the equations, units, and reaction notation, then checked the load-sharing note against the assignment brief.</p>
+        <p>The AI transcribed the equations above and formatted the page. It reread the screenshots to check the equations, units, and reaction notation.</p>
       </details>
     </div>
   </fieldset>
