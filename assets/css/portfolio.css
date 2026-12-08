@@ -138,6 +138,10 @@ p+p{margin-top:16px}
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
+.force-step h4 {
+  margin: 1.5rem 0 .75rem;
+  font-size: 1rem;
+}
 .force-transcription h3,
 .force-transcription > details,
 .force-transcription details p {

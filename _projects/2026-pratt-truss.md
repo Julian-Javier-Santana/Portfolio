@@ -24,6 +24,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
   <ol>
     <li>Drew initial free body diagram, solved for distributed load, found reactions at supports. For the reactions, I included the self-weight of the truss, but for the initial method of joints analysis, I ignored the self-weight of the truss on the other pins for simplicity.</li>
     <li>My next step was creating an arbitrary design–from later research, I found this to be a 4-panel Pratt truss. My first step in analyzing this arbitrary design was to determine the force at each bottom pin due to the 30 kN applied load, w. I first divided the applied load by two, as I was only analyzing one side of the truss. Then, since the load is applied evenly across the truss, I modeled each 3m segment as receiving 3.75 kN of applied load. Lastly, I modeled each pin as receiving ½ of the applied load of each adjacent 3m segment. Thus, force on pins C, D, and E due to applied load is 3.75 kN, and force on pins A and B due to applied load is 1.875 kN.</li>
+    <li>I then found the force in each member in terms of height. At pins A and B, I used half of the support reactions, as I was only analyzing one side of the truss. Again, I ignored the self-weight of the truss.</li>
   </ol>
   <fieldset id="force-work" class="force-work">
     <legend>Force calculations</legend>
@@ -36,7 +37,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         <div class="viewer-controls" data-viewer-controls hidden>
           <label for="truss-work-page">Page</label>
           <select id="truss-work-page" aria-label="Drawn work page"></select>
-          <span>of 5</span>
+          <span>of 12</span>
         </div>
         <p class="viewer-status" data-page-status aria-live="polite">Initial free-body diagram</p>
         <a href="{{ '/assets/pratt-truss/drawn-work.pdf' | relative_url }}" target="_blank" rel="noopener">Open full PDF</a>
@@ -53,14 +54,21 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           <button type="button" data-next>Next</button>
         </div>
       </div>
-      <noscript><p>Open the full PDF to see all five pages.</p></noscript>
+      <noscript><p>Open the full PDF to see all pages.</p></noscript>
       <script type="application/json" data-pages>
         [
           {"src":"{{ '/assets/pratt-truss/IMG_0067.PNG' | relative_url }}","alt":"Initial free-body diagram and distributed load calculation","label":"Initial free-body diagram"},
           {"src":"{{ '/assets/pratt-truss/IMG_0068.PNG' | relative_url }}","alt":"Support reaction diagram with the equivalent load at midspan","label":"Reactions at supports"},
           {"src":"{{ '/assets/pratt-truss/IMG_0069.PNG' | relative_url }}","alt":"Force balance and final support reactions","label":"Support reaction calculations"},
           {"src":"{{ '/assets/pratt-truss/IMG_0071.PNG' | relative_url }}","alt":"Four-panel Pratt truss sketch and applied load for one side","label":"Four-panel Pratt truss"},
-          {"src":"{{ '/assets/pratt-truss/IMG_0070.PNG' | relative_url }}","alt":"Handwritten calculations for the applied load at each bottom pin","label":"Force at each pin"}
+          {"src":"{{ '/assets/pratt-truss/IMG_0070.PNG' | relative_url }}","alt":"Handwritten calculations for the applied load at each bottom pin","label":"Force at each pin"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0072.PNG' | relative_url }}","alt":"Pin A free-body diagram and vertical force balance","label":"Pin A diagram"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0073.PNG' | relative_url }}","alt":"Pin A compression force and horizontal force balance","label":"Pin A force balances"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0074.PNG' | relative_url }}","alt":"Pin A tension force and the free-body diagram at Pin C","label":"Pin A result and Pin C diagram"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0075.PNG' | relative_url }}","alt":"Pin C horizontal and vertical force balances","label":"Pin C force balances"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0076.PNG' | relative_url }}","alt":"Pin F free-body diagram and vertical force balance","label":"Pin F diagram"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0077.PNG' | relative_url }}","alt":"Pin F diagonal member force and horizontal force balance","label":"Pin F force balances"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0078.PNG' | relative_url }}","alt":"Pin F horizontal compression force in terms of height","label":"Pin F result"}
         ]
       </script>
     </div>
@@ -95,10 +103,40 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           A, B: 3.75 kN / 2 = 1.875 kN each
         </p>
       </section>
+      <section class="force-step" aria-labelledby="height-forces-heading">
+        <h3 id="height-forces-heading">Analyze effect of height</h3>
+        <p class="equation">sin &theta; = <i>h</i> / &radic;[(3 m)&sup2; + <i>h</i>&sup2;]<br>tan &theta; = <i>h</i> / (3 m)</p>
+        <h4>Pin A</h4>
+        <figure class="truss-fbd">
+          <img src="{{ '/assets/pratt-truss/pin-a.png' | relative_url }}" alt="Pin A free-body diagram with members AF and AC and the net upward load." width="1418" height="984" loading="lazy">
+        </figure>
+        <p class="equation"><i>A</i><sub>y</sub>/2 &minus; <i>W</i><sub>A</sub> = 7.5 kN &minus; 1.875 kN = 5.625 kN<br>
+          &Sigma;<i>F</i><sub>y</sub> = 0 &rarr; <i>T</i><sub>AF</sub> sin &theta; + 5.625 kN = 0<br>
+          <i>T</i><sub>AF</sub> = &minus;5.625 kN / sin &theta; = &minus;(5.625 kN)&radic;[(3 m)&sup2; + <i>h</i>&sup2;] / <i>h</i> (compression)<br>
+          &Sigma;<i>F</i><sub>x</sub> = 0 &rarr; <i>T</i><sub>AF</sub> cos &theta; + <i>T</i><sub>AC</sub> = 0<br>
+          <i>T</i><sub>AC</sub> = (5.625 kN)(3 m / <i>h</i>) (tension)
+        </p>
+        <h4>Pin C</h4>
+        <figure class="truss-fbd">
+          <img src="{{ '/assets/pratt-truss/pin-c.png' | relative_url }}" alt="Pin C free-body diagram with members AC, CD and CF and the downward 3.75 kN pedestrian load." width="1460" height="969" loading="lazy">
+        </figure>
+        <p class="equation">&Sigma;<i>F</i><sub>x</sub> = 0 &rarr; <i>T</i><sub>CD</sub> = <i>T</i><sub>AC</sub> = (5.625 kN)(3 m / <i>h</i>)<br>
+          &Sigma;<i>F</i><sub>y</sub> = 0 &rarr; <i>T</i><sub>CF</sub> &minus; 3.75 kN = 0<br>
+          <i>T</i><sub>CF</sub> = 3.75 kN
+        </p>
+        <h4>Pin F</h4>
+        <figure class="truss-fbd">
+          <img src="{{ '/assets/pratt-truss/pin-f.png' | relative_url }}" alt="Pin F free-body diagram showing the member forces along AF, CF, DF and FG." width="897" height="1119" loading="lazy">
+        </figure>
+        <p class="equation"><i>T</i><sub>DF</sub> = 1.875 kN / sin &theta; = (1.875 kN)&radic;[(3 m)&sup2; + <i>h</i>&sup2;] / <i>h</i><br>
+          &Sigma;<i>F</i><sub>x</sub> = 0 &rarr; [(5.625 kN + 1.875 kN) / sin &theta;] cos &theta; + <i>T</i><sub>FG</sub> = 0<br>
+          <i>T</i><sub>FG</sub> = &minus;7.5 kN / tan &theta; = &minus;(22.5 kN&middot;m) / <i>h</i> (compression)
+        </p>
+      </section>
       <details>
         <summary>AI disclosure</summary>
         <p>Prompt excerpt: “Leave my drawing as they are, but feel free to put a toggle for drawn work and Ai legibile for the working out of forces. make sure it is clear the text was extracted by ai.”</p>
-        <p>The AI transcribed the equations above and formatted the page. It reread the screenshots to check the equations, units, reaction notation, and applied loads at the pins.</p>
+        <p>The AI transcribed the equations above and formatted the page. It checked the typed equations against the screenshots and used the final expression at Pin F because an intermediate line has a sign discrepancy.</p>
       </details>
     </div>
   </fieldset>
