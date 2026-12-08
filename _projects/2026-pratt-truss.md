@@ -224,6 +224,36 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             </p>
             <details class="unit-load-details">
               <summary>Member-force calculations for load at C</summary>
+              <div class="unit-pin-diagrams">
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-a.png' | relative_url }}" alt="Handwritten free-body diagram of pin A with the virtual load at C." width="345" height="432" loading="lazy">
+                  <figcaption>Pin A</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-c.png' | relative_url }}" alt="Handwritten free-body diagram of pin C with the virtual load at C." width="540" height="458" loading="lazy">
+                  <figcaption>Pin C</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-f.png' | relative_url }}" alt="Handwritten free-body diagram of pin F with the virtual load at C." width="614" height="404" loading="lazy">
+                  <figcaption>Pin F</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-g.png' | relative_url }}" alt="Handwritten free-body diagram of pin G with the virtual load at C." width="587" height="446" loading="lazy">
+                  <figcaption>Pin G</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-d.png' | relative_url }}" alt="Handwritten free-body diagram of pin D with the virtual load at C." width="548" height="341" loading="lazy">
+                  <figcaption>Pin D</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-h.png' | relative_url }}" alt="Handwritten free-body diagram of pin H with the virtual load at C." width="552" height="373" loading="lazy">
+                  <figcaption>Pin H</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-c-e.png' | relative_url }}" alt="Handwritten free-body diagram of pin E with the virtual load at C." width="573" height="342" loading="lazy">
+                  <figcaption>Pin E</figcaption>
+                </figure>
+              </div>
               <p class="equation">A: <i>n</i><sub>AF</sub> = &minus;0.75 / sin &theta; &asymp; &minus;1.25, <i>n</i><sub>AC</sub> = &minus;<i>n</i><sub>AF</sub> cos &theta; &asymp; 1<br>
                 C: <i>n</i><sub>CF</sub> = 1, <i>n</i><sub>CD</sub> = <i>n</i><sub>AC</sub> &asymp; 1<br>
                 F: 0.75 &minus; 1 &minus; <i>n</i><sub>DF</sub> sin &theta; = 0 &rarr; <i>n</i><sub>DF</sub> &asymp; &minus;0.42<br>
@@ -244,6 +274,24 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             </p>
             <details class="unit-load-details">
               <summary>Member-force calculations for load at D</summary>
+              <div class="unit-pin-diagrams">
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-d-a.png' | relative_url }}" alt="Handwritten free-body diagram of pin A with the virtual load at D." width="330" height="462" loading="lazy">
+                  <figcaption>Pin A</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-d-c.png' | relative_url }}" alt="Handwritten free-body diagram of pin C with the virtual load at D." width="550" height="310" loading="lazy">
+                  <figcaption>Pin C</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-d-d.png' | relative_url }}" alt="Handwritten free-body diagram of pin D with the virtual load at D." width="588" height="463" loading="lazy">
+                  <figcaption>Pin D</figcaption>
+                </figure>
+                <figure>
+                  <img src="{{ '/assets/pratt-truss/unit-pin-d-f.png' | relative_url }}" alt="Handwritten free-body diagram of pin F with the virtual load at D." width="527" height="338" loading="lazy">
+                  <figcaption>Pin F</figcaption>
+                </figure>
+              </div>
               <p class="equation">A: <i>n</i><sub>AF</sub> = &minus;0.5 / sin &theta; &asymp; &minus;0.83, <i>n</i><sub>AC</sub> = &minus;<i>n</i><sub>AF</sub> cos &theta; &asymp; 0.66<br>
                 C: <i>n</i><sub>CF</sub> = 0, <i>n</i><sub>CD</sub> = <i>n</i><sub>AC</sub> &asymp; 0.66<br>
                 D: &minus;1 + 2<i>n</i><sub>DF</sub> sin &theta; = 0 &rarr; <i>n</i><sub>DF</sub> = <i>n</i><sub>DH</sub> &asymp; 0.83<br>
@@ -252,6 +300,13 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             </details>
             {%- endif %}
             <p class="equation"><strong>&delta;<sub>{{ pin }}</sub> = {% if pin == 'C' %}6.805{% else %}9.433{% endif %} mm downward{% if pin == 'C' %} (&delta;<sub>E</sub> = &delta;<sub>C</sub>){% endif %}</strong></p>
+            {%- assign sheet_image = '/assets/pratt-truss/unit-load-' | append: pin | downcase | append: '-spreadsheet.png' | relative_url %}
+            <figure class="unit-load-spreadsheet">
+              <a href="{{ sheet_image }}" aria-label="Open the full-size spreadsheet screenshot for load at {{ pin }}">
+                <img src="{{ sheet_image }}" alt="Original spreadsheet screenshot for load at {{ pin }}, showing the formula bar, member calculations, and deflection total." width="{% if pin == 'C' %}1067{% else %}1016{% endif %}" height="{% if pin == 'C' %}496{% else %}457{% endif %}" loading="lazy">
+              </a>
+              <figcaption>Spreadsheet for load at {{ pin }}</figcaption>
+            </figure>
           </section>
           {%- endfor %}
         </li>

@@ -177,6 +177,31 @@ p+p{margin-top:16px}
 .unit-load-case {
   margin-block: 1.5rem;
 }
+.unit-pin-diagrams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.unit-pin-diagrams figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: start;
+}
+.unit-pin-diagrams img {
+  width: auto;
+  max-height: 12rem;
+  object-fit: contain;
+}
+.unit-pin-diagrams figcaption,
+.unit-load-spreadsheet figcaption {
+  color: var(--muted);
+  font-size: .875rem;
+  margin-top: .5rem;
+}
+.unit-load-spreadsheet {
+  margin-top: 1rem;
+}
 .force-transcription h3,
 .force-transcription > details,
 .force-transcription details p {
