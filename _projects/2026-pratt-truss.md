@@ -23,6 +23,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
   <h2 id="method-heading">Method</h2>
   <ol>
     <li>Drew initial free body diagram, solved for distributed load, found reactions at supports.</li>
+    <li>My next step was creating an arbitrary design–from later research, I found this to be a 4-panel Pratt truss. My first step in analyzing this arbitrary design was to determine the force at each bottom pin due to the 30 kN applied load, w. I first divided the applied load by two, as I was only analyzing one side of the truss. Then, since the load is applied evenly across the truss, I modeled each 3m segment as receiving 3.75 kN of applied load. Lastly, I modeled each pin as receiving ½ of the applied load of each adjacent 3m segment. Thus, force on pins C, D, and E due to applied load is 3.75 kN, and force on pins A and B due to applied load is 1.875 kN.</li>
   </ol>
   <fieldset id="force-work" class="force-work">
     <legend>Force calculations</legend>
@@ -35,7 +36,7 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         <div class="viewer-controls" data-viewer-controls hidden>
           <label for="truss-work-page">Page</label>
           <select id="truss-work-page" aria-label="Drawn work page"></select>
-          <span>of 3</span>
+          <span>of 5</span>
         </div>
         <p class="viewer-status" data-page-status aria-live="polite">Initial free-body diagram</p>
         <a href="{{ '/assets/pratt-truss/drawn-work.pdf' | relative_url }}" target="_blank" rel="noopener">Open full PDF</a>
@@ -52,12 +53,14 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
           <button type="button" data-next>Next</button>
         </div>
       </div>
-      <noscript><p><a href="{{ '/assets/pratt-truss/IMG_0068.PNG' | relative_url }}">Page 2</a> · <a href="{{ '/assets/pratt-truss/IMG_0069.PNG' | relative_url }}">Page 3</a></p></noscript>
+      <noscript><p>Open the full PDF to see all five pages.</p></noscript>
       <script type="application/json" data-pages>
         [
           {"src":"{{ '/assets/pratt-truss/IMG_0067.PNG' | relative_url }}","alt":"Initial free-body diagram and distributed load calculation","label":"Initial free-body diagram"},
           {"src":"{{ '/assets/pratt-truss/IMG_0068.PNG' | relative_url }}","alt":"Support reaction diagram with the equivalent load at midspan","label":"Reactions at supports"},
-          {"src":"{{ '/assets/pratt-truss/IMG_0069.PNG' | relative_url }}","alt":"Force balance and final support reactions","label":"Support reaction calculations"}
+          {"src":"{{ '/assets/pratt-truss/IMG_0069.PNG' | relative_url }}","alt":"Force balance and final support reactions","label":"Support reaction calculations"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0071.PNG' | relative_url }}","alt":"Four-panel Pratt truss sketch and applied load for one side","label":"Four-panel Pratt truss"},
+          {"src":"{{ '/assets/pratt-truss/IMG_0070.PNG' | relative_url }}","alt":"Handwritten calculations for the applied load at each bottom pin","label":"Force at each pin"}
         ]
       </script>
     </div>
@@ -76,10 +79,22 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
         2<i>A</i><sub>y</sub> &minus; 30 kN &minus; <i>W</i><sub>t</sub> = 0<br>
         <i>A</i><sub>y</sub> = <i>B</i><sub>y</sub> = 15 kN + <i>W</i><sub>t</sub>/2
       </p>
+      <section class="force-step" aria-labelledby="pin-forces-heading">
+        <figure class="truss-fbd">
+          <img src="{{ '/assets/pratt-truss/four-panel-fbd.png' | relative_url }}" alt="Hand-drawn four-panel Pratt truss with four 3 m segments and a 15 kN load for one side." width="1390" height="806" loading="lazy">
+          <figcaption>Four-panel Pratt truss</figcaption>
+        </figure>
+        <h3 id="pin-forces-heading">Force at each pin</h3>
+        <p class="equation">One side: 30 kN / 2 = 15 kN<br>
+          Each 3 m segment: 15 kN / 4 = 3.75 kN<br>
+          C, D, E: (3.75 kN / 2) &times; 2 = 3.75 kN each<br>
+          A, B: 3.75 kN / 2 = 1.875 kN each
+        </p>
+      </section>
       <details>
         <summary>AI disclosure</summary>
         <p>Prompt excerpt: “Leave my drawing as they are, but feel free to put a toggle for drawn work and Ai legibile for the working out of forces. make sure it is clear the text was extracted by ai.”</p>
-        <p>The AI transcribed the equations above and formatted the page. It reread the screenshots to check the equations, units, and reaction notation.</p>
+        <p>The AI transcribed the equations above and formatted the page. It reread the screenshots to check the equations, units, reaction notation, and applied loads at the pins.</p>
       </details>
     </div>
   </fieldset>
