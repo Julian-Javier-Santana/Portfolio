@@ -209,10 +209,11 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
             <i>n</i><sub>i</sub> = virtual member force / unit load<br>
             &delta; = &Sigma;<sub>i</sub> <i>n</i><sub>i</sub><i>F</i><sub>i</sub><i>L</i><sub>i</sub> / (<i>E</i><i>A</i><sub>i</sub>)
           </p>
-          {%- for case in site.data.pratt_truss_unit_load %}
-          <section class="unit-load-case" aria-labelledby="unit-load-{{ case.pin | downcase }}">
-            <h4 id="unit-load-{{ case.pin | downcase }}">Virtual load at {{ case.pin }}</h4>
-            {%- if case.pin == 'C' %}
+          {%- assign unit_load_pins = 'C,D' | split: ',' %}
+          {%- for pin in unit_load_pins %}
+          <section class="unit-load-case" aria-labelledby="unit-load-{{ pin | downcase }}">
+            <h4 id="unit-load-{{ pin | downcase }}">Virtual load at {{ pin }}</h4>
+            {%- if pin == 'C' %}
             <figure class="truss-fbd">
               <img src="{{ '/assets/pratt-truss/unit-load-c.png' | relative_url }}" alt="Original diagram of a downward unit load at C, 3 m from support A." width="985" height="586" loading="lazy">
               <figcaption>Unit load at C</figcaption>
@@ -250,25 +251,9 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
               </p>
             </details>
             {%- endif %}
-            <p class="equation"><strong>&delta;<sub>{{ case.pin }}</sub> = {{ case.total | round: 3 }} mm downward{% if case.pin == 'C' %} (&delta;<sub>E</sub> = &delta;<sub>C</sub>){% endif %}</strong></p>
-            <details class="unit-load-details">
-              <summary>Spreadsheet calculations for {{ case.pin }}</summary>
-              <div class="table-scroll" role="region" aria-label="Spreadsheet calculations for pin {{ case.pin }}" tabindex="0">
-                <table class="height-sweep-table">
-                  <caption>Transcribed from the spreadsheet screenshot</caption>
-                  <thead><tr><th scope="col">Member</th><th scope="col">Force (kN)</th><th scope="col">Virtual ratio <i>n</i></th><th scope="col">Diameter (mm)</th><th scope="col">Length (m)</th><th scope="col"><i>E</i> (GPa)</th><th scope="col">Contribution (mm)</th></tr></thead>
-                  <tbody>
-                  {%- for row in case.rows %}
-                    <tr><th scope="row">{{ row.member }}</th><td>{{ row.force }}</td><td>{{ row.ratio }}</td><td>{{ row.diameter }}</td><td>{{ row.length }}</td><td>{{ row.modulus }}</td><td>{{ row.delta | round: 6 }}</td></tr>
-                  {%- endfor %}
-                  </tbody>
-                  <tfoot><tr><th scope="row" colspan="6">Sum (mm)</th><td>{{ case.total }}</td></tr></tfoot>
-                </table>
-              </div>
-            </details>
+            <p class="equation"><strong>&delta;<sub>{{ pin }}</sub> = {% if pin == 'C' %}6.805{% else %}9.433{% endif %} mm downward{% if pin == 'C' %} (&delta;<sub>E</sub> = &delta;<sub>C</sub>){% endif %}</strong></p>
           </section>
           {%- endfor %}
-          <p><a href="{{ '/assets/pratt-truss/unit-load-spreadsheet.xlsx' | relative_url }}" download>Download transcribed spreadsheet (XLSX)</a></p>
         </li>
       </ol>
       <details>
