@@ -81,6 +81,9 @@ p+p{margin-top:16px}
 .page-buttons button:hover:enabled{background:var(--surface)}
 .page-buttons button:disabled{color:#86868b;cursor:default}
 .viewer-caption{font-size:.875rem;color:var(--muted);margin-top:16px}
+.truss-design-figure {
+  margin-bottom: 1.5rem;
+}
 .member-schedule {
   margin-top: 2.5rem;
 }
@@ -235,6 +238,7 @@ p+p{margin-top:16px}
   max-height: 12rem;
   object-fit: contain;
 }
+.truss-design-figure figcaption,
 .unit-pin-diagrams figcaption,
 .unit-load-spreadsheet figcaption {
   color: var(--muted);

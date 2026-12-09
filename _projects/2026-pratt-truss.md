@@ -4,10 +4,10 @@ title: Statics Portfolio Problem
 description: Six-panel pedestrian bridge truss with CFRP tension rods and beryllium compression tubes.
 course: ENGRD 2020 / Statics
 technologies: [Statics, Truss analysis, CFRP]
-image: /assets/pratt-truss/IMG_0067.PNG
-imagealt: Hand-drawn free-body diagram showing a uniform load over a 12 m span.
-image_width: 1488
-image_height: 1910
+image: /assets/pratt-truss/truzme-final-design.png
+imagealt: Six-panel Pratt truss drawn in Truzme, with PX35 rods in red, beryllium tubes in blue, and six 2 m panels.
+image_width: 1443
+image_height: 470
 work_viewer: true
 permalink: /projects/pratt-truss/
 sections:
@@ -37,6 +37,13 @@ method_steps:
   - >-
     Next, I began looking into multiple truss layouts. As I wanted to minimize the amount of designs I would have to analyze, I began looking for established results. In a master’s thesis on steel truss optimization, Victor Andersson and Cecilia Hillberg found that a Pratt truss was the lightest of the layouts they tested at a 10 m span. Their Howe design was only 4% heavier, so I decided to analyze it as well. First, I calculated the tensions in each member as a function of height, using the same material and cross-section design as I did for the initial, four panel Pratt truss. Then, reusing my equation for weight as a function of height, I put each result into my Python script. This time, I asked the LLM to plot all three designs on the same graph.
 ---
+
+<figure class="truss-design-figure">
+  <a href="{{ page.image | relative_url }}" aria-label="Open the full-size Truzme drawing">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.imagealt | escape }}" width="{{ page.image_width }}" height="{{ page.image_height }}">
+  </a>
+  <figcaption>Made in Truzme</figcaption>
+</figure>
 
 My final design uses two identical six-panel Pratt trusses spanning 12.00 m, with a 2.00 m truss height, 2.00 m panel spacing, and a 2.00 m bridge width. The tension members are solid round ZOLTEK PX35 CFRP rods, and the compression members are S-200-F beryllium square tubes with 1.960 mm walls. Each side truss weighs 81.850 N (8.344 kg). The two longitudinal trusses have a combined weight of 163.7 N and a mass of 16.7 kg (36.8 lb). Under the 30 kN pedestrian load and truss self-weight, the walkway deflects 23.798 mm at midspan. The lowest calculated factor of safety is 2.036 for buckling of member EJ.
 
