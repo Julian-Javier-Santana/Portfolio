@@ -11,6 +11,8 @@ image_height: 1910
 work_viewer: true
 permalink: /projects/pratt-truss/
 sections:
+  - id: member-schedule
+    label: Final member dimensions
   - id: method
     label: Method
   - id: force-work
@@ -37,6 +39,39 @@ method_steps:
 ---
 
 My final design uses two identical six-panel Pratt trusses spanning 12.00 m, with a 2.00 m truss height, 2.00 m panel spacing, and a 2.00 m bridge width. The tension members are solid round ZOLTEK PX35 CFRP rods, and the compression members are S-200-F beryllium square tubes with 1.960 mm walls. Each side truss weighs 81.850 N (8.344 kg). The two longitudinal trusses have a combined weight of 163.7 N and a mass of 16.7 kg (36.8 lb). Under the 30 kN pedestrian load and truss self-weight, the walkway deflects 23.798 mm at midspan. The lowest calculated factor of safety is 2.036 for buckling of member EJ.
+
+<section class="member-schedule" aria-labelledby="member-schedule">
+  <h2 id="member-schedule">Final member dimensions</h2>
+  <div class="table-scroll" role="region" aria-label="Member dimensions and weights for one side truss" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Members</th>
+          <th scope="col">Material</th>
+          <th scope="col">Cross section</th>
+          <th scope="col">Length (m)</th>
+          <th scope="col">Weight per member (N)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">AC / GB</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø6.273 mm</td><td>2.000</td><td>0.970</td></tr>
+        <tr><th scope="row">CD / FG</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø6.273 mm</td><td>2.000</td><td>0.970</td></tr>
+        <tr><th scope="row">DE / EF</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø7.934 mm</td><td>2.000</td><td>1.552</td></tr>
+        <tr><th scope="row">CH / GL</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø3.967 mm</td><td>2.000</td><td>0.388</td></tr>
+        <tr><th scope="row">DH / FL</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø5.778 mm</td><td>2.828</td><td>1.164</td></tr>
+        <tr><th scope="row">EI / EK</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø3.336 mm</td><td>2.828</td><td>0.388</td></tr>
+        <tr><th scope="row">AH / LB</th><td>S-200-F beryllium</td><td>37.160 mm square tube, 1.960 mm wall</td><td>2.828</td><td>14.164</td></tr>
+        <tr><th scope="row">HI / KL</th><td>S-200-F beryllium</td><td>31.059 mm square tube, 1.960 mm wall</td><td>2.000</td><td>8.281</td></tr>
+        <tr><th scope="row">IJ / JK</th><td>S-200-F beryllium</td><td>32.228 mm square tube, 1.960 mm wall</td><td>2.000</td><td>8.613</td></tr>
+        <tr><th scope="row">DI / FK</th><td>S-200-F beryllium</td><td>16.437 mm square tube, 1.960 mm wall</td><td>2.000</td><td>4.120</td></tr>
+        <tr><th scope="row">EJ</th><td>S-200-F beryllium</td><td>4.178 mm square tube, 1.960 mm wall</td><td>2.000</td><td>0.631</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="4">Total per side truss (N)</th><td>81.850</td></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
 
 <section id="method" class="truss-method" aria-labelledby="method-heading">
   <h2 id="method-heading">Method</h2>

@@ -81,6 +81,32 @@ p+p{margin-top:16px}
 .page-buttons button:hover:enabled{background:var(--surface)}
 .page-buttons button:disabled{color:#86868b;cursor:default}
 .viewer-caption{font-size:.875rem;color:var(--muted);margin-top:16px}
+.member-schedule {
+  margin-top: 2.5rem;
+}
+.member-schedule h2 {
+  margin-bottom: 1rem;
+}
+.member-schedule table {
+  min-width: 34rem;
+}
+.member-schedule th,
+.member-schedule td {
+  padding-block: .65rem;
+}
+.member-schedule tbody th {
+  color: var(--ink);
+  background: transparent;
+  white-space: nowrap;
+}
+.member-schedule thead th:nth-last-child(-n+2),
+.member-schedule td:nth-last-child(-n+2) {
+  text-align: right;
+}
+.member-schedule tfoot td {
+  font-weight: 600;
+  background: var(--surface);
+}
 .truss-method {
   margin-block: 2.5rem 5rem;
 }
