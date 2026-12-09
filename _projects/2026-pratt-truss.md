@@ -19,6 +19,8 @@ sections:
     label: Force calculations
   - id: unit-load
     label: Unit-load analysis
+  - id: limitations
+    label: Limitations
 method_steps:
   - >-
     Drew initial free body diagram, solved for distributed load, found reactions at supports. For the reactions, I included the self-weight of the truss, but for the initial method of joints analysis, I ignored the self-weight of the truss on the other pins for simplicity.
@@ -562,4 +564,9 @@ My final design uses two identical six-panel Pratt trusses spanning 12.00 m, wit
       </details>
     </div>
   </fieldset>
+</section>
+
+<section class="discussion" id="limitations" aria-labelledby="limitations-heading">
+  <h2 id="limitations-heading">Limitations</h2>
+  <p>Though beryllium led to the lightest compression members in my calculations, it would be very expensive, difficult, and potentially hazardous to fabricate. For a design intended for real-world construction, I would keep my layout and cross-sections, but I would test commercially available steel or aluminum tubes for the compression members.</p>
 </section>
