@@ -36,7 +36,7 @@ method_steps:
     Next, I began looking into multiple truss layouts. As I wanted to minimize the amount of designs I would have to analyze, I began looking for established results. In a master’s thesis on steel truss optimization, Victor Andersson and Cecilia Hillberg found that a Pratt truss was the lightest of the layouts they tested at a 10 m span. Their Howe design was only 4% heavier, so I decided to analyze it as well. First, I calculated the tensions in each member as a function of height, using the same material and cross-section design as I did for the initial, four panel Pratt truss. Then, reusing my equation for weight as a function of height, I put each result into my Python script. This time, I asked the LLM to plot all three designs on the same graph.
 ---
 
-My proposed truss design is a six-panel Pratt truss that is 2 meters tall. The members in tension are solid ZOLTEK PX35 carbon fiber reinforced polymer (CFRP) rods. The members in compression are S-200-F beryllium square tubes with a wall thickness of 1.96 mm.
+My proposed truss design is a six-panel Pratt truss that is 2 meters tall. The members in tension are solid ZOLTEK PX35 carbon fiber reinforced polymer (CFRP) rods. The members in compression are S-200-F beryllium square tubes with a wall thickness of 1.96 mm. The two longitudinal trusses have a combined weight of 163.7 N and a mass of 16.7 kg.
 
 <section id="method" class="truss-method" aria-labelledby="method-heading">
   <h2 id="method-heading">Method</h2>
