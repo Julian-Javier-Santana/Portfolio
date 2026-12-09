@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Pratt truss bridge
-description: Six-panel pedestrian bridge truss designed with CFRP members.
+description: Six-panel pedestrian bridge truss with CFRP tension rods and beryllium compression tubes.
 course: ENGRD 2020 / Statics
 technologies: [Statics, Truss analysis, CFRP]
 image: /assets/pratt-truss/IMG_0067.PNG
@@ -36,7 +36,7 @@ method_steps:
     Next, I began looking into multiple truss layouts. As I wanted to minimize the amount of designs I would have to analyze, I began looking for established results. In a master’s thesis on steel truss optimization, Victor Andersson and Cecilia Hillberg found that a Pratt truss was the lightest of the layouts they tested at a 10 m span. Their Howe design was only 4% heavier, so I decided to analyze it as well. First, I calculated the tensions in each member as a function of height, using the same material and cross-section design as I did for the initial, four panel Pratt truss. Then, reusing my equation for weight as a function of height, I put each result into my Python script. This time, I asked the LLM to plot all three designs on the same graph.
 ---
 
-My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, made of Carbon Fiber Reinforced Polymer (CFRP) members. The members in tension are solid rods and the members in compression are square tubes.
+My proposed truss design is a six-panel Pratt truss that is 2 meters tall. The members in tension are solid ZOLTEK PX35 carbon fiber reinforced polymer (CFRP) rods. The members in compression are S-200-F beryllium square tubes with a wall thickness of 1.96 mm.
 
 <section id="method" class="truss-method" aria-labelledby="method-heading">
   <h2 id="method-heading">Method</h2>
@@ -438,6 +438,54 @@ My proposed truss design is a six-panel Pratt truss that is 2.109 meters tall, m
               <img src="{{ '/assets/pratt-truss/material-comparison.png' | relative_url }}" alt="Material comparison spreadsheet with tensile and compressive strength limits and the lightest material for each member." width="1666" height="973" loading="lazy">
             </a>
             <figcaption>Material comparison</figcaption>
+          </figure>
+        </li>
+        <li class="force-step" id="final-verification">
+          <p class="method-step-copy">Quickly, I returned to the cross-section analysis. For the rods in tension (PX35), moment of inertia is irrelevant, so I decided on a solid cross-section for those rods. For the members in compression (beryllium), I decided to stick with the 1.96 mm thick square tubes found earlier.</p>
+          <p class="method-step-copy">Finally, I included self-weight in my design. After calculating the real loads, I began unit-load analysis to find deflection. At points C, D, and E, the deflections were approximately 60, 90, and 120 mm respectively, far greater than the maximum of 25 mm. Based on this, I found that the deflection is greatest at the midspan.</p>
+          <figure class="truss-fbd">
+            <img src="{{ '/assets/pratt-truss/initial-self-weight-fbd.webp' | relative_url }}" alt="Handwritten six-panel Pratt truss free-body diagram with support reactions, coordinate axes, and the equivalent load including self-weight." width="935" height="830" loading="lazy">
+            <figcaption>Real-load free-body diagram</figcaption>
+          </figure>
+          <p><a href="{{ '/assets/pratt-truss/initial-self-weight-notes.pdf' | relative_url }}">Initial self-weight and member-force calculations (PDF)</a></p>
+          <details class="unit-load-details">
+            <summary>Unit-load diagrams and calculations</summary>
+            <div class="unit-pin-diagrams">
+              <figure>
+                <img src="{{ '/assets/pratt-truss/six-panel-unit-load-c.webp' | relative_url }}" alt="Handwritten six-panel Pratt truss free-body diagram with a downward unit load at C." width="935" height="721" loading="lazy">
+                <figcaption>Unit load at C</figcaption>
+              </figure>
+              <figure>
+                <img src="{{ '/assets/pratt-truss/six-panel-unit-load-d.webp' | relative_url }}" alt="Handwritten six-panel Pratt truss free-body diagram with a downward unit load at D." width="935" height="721" loading="lazy">
+                <figcaption>Unit load at D</figcaption>
+              </figure>
+              <figure>
+                <img src="{{ '/assets/pratt-truss/six-panel-unit-load-e.webp' | relative_url }}" alt="Handwritten six-panel Pratt truss free-body diagram with a downward unit load at midspan E." width="935" height="721" loading="lazy">
+                <figcaption>Unit load at E</figcaption>
+              </figure>
+            </div>
+            <p><a href="{{ '/assets/pratt-truss/six-panel-unit-load-notes.pdf' | relative_url }}">Handwritten unit-load calculations (PDF)</a></p>
+          </details>
+          <figure class="unit-load-spreadsheet">
+            <a href="{{ '/assets/pratt-truss/six-panel-initial-deflections.png' | relative_url }}" aria-label="Open the full-size initial deflection spreadsheet">
+              <img src="{{ '/assets/pratt-truss/six-panel-initial-deflections.png' | relative_url }}" alt="Original spreadsheet calculating initial deflections of approximately 60 mm at C, 90 mm at D, and 120 mm at E." width="1412" height="580" loading="lazy">
+            </a>
+            <figcaption>Initial deflections at C, D, and E</figcaption>
+          </figure>
+          <p class="method-step-copy">The tensile rods were contributing the most to deflection, so to reduce the total deflection at E to 25 mm, I would have to multiply their area by approximately 5.18. To account for the increased self-weight from these thicker rods, I also applied a blanket increase of 5% to the area of all the members in my truss.</p>
+          <figure class="unit-load-spreadsheet">
+            <a href="{{ '/assets/pratt-truss/six-panel-member-weights.png' | relative_url }}" aria-label="Open the full-size member weight spreadsheet">
+              <img src="{{ '/assets/pratt-truss/six-panel-member-weights.png' | relative_url }}" alt="Corrected spreadsheet of member weights before and after resizing, with a final total of 81.850 N per side." width="817" height="405" loading="lazy">
+            </a>
+            <figcaption>Member weights before and after resizing</figcaption>
+          </figure>
+          <p class="method-step-copy">After much effort, I recalculated the forces in each member, including the self-weight, and found the factor of safety for each member across each failure mode. I also recalculated the deflection at point E, reusing my values of <i>n</i> with the new member forces and areas. I then confirmed that my design meets deflection and FoS requirements.</p>
+          <p><a href="{{ '/assets/pratt-truss/final-self-weight-notes.pdf' | relative_url }}">Final self-weight and member-force calculations (PDF)</a></p>
+          <figure class="unit-load-spreadsheet">
+            <a href="{{ '/assets/pratt-truss/six-panel-final-checks.png' | relative_url }}" aria-label="Open the full-size final verification spreadsheet">
+              <img src="{{ '/assets/pratt-truss/six-panel-final-checks.png' | relative_url }}" alt="Final member forces, axial strength and buckling factors of safety, and a total midspan deflection of 23.798 mm." width="728" height="390" loading="lazy">
+            </a>
+            <figcaption>Final factors of safety and deflection at E</figcaption>
           </figure>
         </li>
       </ol>
