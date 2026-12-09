@@ -102,6 +102,23 @@ p+p{margin-top:16px}
   background: transparent;
   white-space: nowrap;
 }
+.member-schedule th[scope="rowgroup"] {
+  background: var(--surface);
+  white-space: normal;
+}
+.member-material-properties {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem .75rem;
+  margin: .5rem 0;
+}
+.member-material-properties dt {
+  color: var(--muted);
+}
+.member-material-properties dd {
+  margin: 0;
+  white-space: nowrap;
+}
 .member-schedule thead th:nth-last-child(-n+2),
 .member-schedule td:nth-last-child(-n+2) {
   text-align: right;

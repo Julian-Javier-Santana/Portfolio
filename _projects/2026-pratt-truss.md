@@ -53,25 +53,49 @@ My final design uses two identical six-panel Pratt trusses spanning 12.00 m, wit
     <table>
       <thead>
         <tr>
+          <th scope="col">Material inputs</th>
           <th scope="col">Members</th>
-          <th scope="col">Material</th>
           <th scope="col">Cross section</th>
           <th scope="col">Length (m)</th>
           <th scope="col">Weight per member (N)</th>
         </tr>
       </thead>
       <tbody>
-        <tr><th scope="row">AC / GB</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø6.273 mm</td><td>2.000</td><td>0.970</td></tr>
-        <tr><th scope="row">CD / FG</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø6.273 mm</td><td>2.000</td><td>0.970</td></tr>
-        <tr><th scope="row">DE / EF</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø7.934 mm</td><td>2.000</td><td>1.552</td></tr>
-        <tr><th scope="row">CH / GL</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø3.967 mm</td><td>2.000</td><td>0.388</td></tr>
-        <tr><th scope="row">DH / FL</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø5.778 mm</td><td>2.828</td><td>1.164</td></tr>
-        <tr><th scope="row">EI / EK</th><td>ZOLTEK PX35 CFRP</td><td>Solid round rod, Ø3.336 mm</td><td>2.828</td><td>0.388</td></tr>
-        <tr><th scope="row">AH / LB</th><td>S-200-F beryllium</td><td>37.160 mm square tube, 1.960 mm wall</td><td>2.828</td><td>14.164</td></tr>
-        <tr><th scope="row">HI / KL</th><td>S-200-F beryllium</td><td>31.059 mm square tube, 1.960 mm wall</td><td>2.000</td><td>8.281</td></tr>
-        <tr><th scope="row">IJ / JK</th><td>S-200-F beryllium</td><td>32.228 mm square tube, 1.960 mm wall</td><td>2.000</td><td>8.613</td></tr>
-        <tr><th scope="row">DI / FK</th><td>S-200-F beryllium</td><td>16.437 mm square tube, 1.960 mm wall</td><td>2.000</td><td>4.120</td></tr>
-        <tr><th scope="row">EJ</th><td>S-200-F beryllium</td><td>4.178 mm square tube, 1.960 mm wall</td><td>2.000</td><td>0.631</td></tr>
+        <tr>
+          <th scope="rowgroup" rowspan="6">
+            ZOLTEK PX35 CFRP
+            <dl class="member-material-properties">
+              <dt>Density</dt><dd>1,600 kg/m&sup3;</dd>
+              <dt>Tensile modulus</dt><dd>150 GPa</dd>
+              <dt>Tensile strength limit</dt><dd>2,200 MPa</dd>
+            </dl>
+            <a href="https://zoltek.com/wp-content/uploads/TDS_PX35_Pultruded_Profiles.pdf">ZOLTEK datasheet</a>
+          </th>
+          <th scope="row">AC / GB</th><td>Solid round rod, Ø6.273 mm</td><td>2.000</td><td>0.970</td>
+        </tr>
+        <tr><th scope="row">CD / FG</th><td>Solid round rod, Ø6.273 mm</td><td>2.000</td><td>0.970</td></tr>
+        <tr><th scope="row">DE / EF</th><td>Solid round rod, Ø7.934 mm</td><td>2.000</td><td>1.552</td></tr>
+        <tr><th scope="row">CH / GL</th><td>Solid round rod, Ø3.967 mm</td><td>2.000</td><td>0.388</td></tr>
+        <tr><th scope="row">DH / FL</th><td>Solid round rod, Ø5.778 mm</td><td>2.828</td><td>1.164</td></tr>
+        <tr><th scope="row">EI / EK</th><td>Solid round rod, Ø3.336 mm</td><td>2.828</td><td>0.388</td></tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="rowgroup" rowspan="5">
+            S-200-F beryllium
+            <dl class="member-material-properties">
+              <dt>Density</dt><dd>1,850 kg/m&sup3;</dd>
+              <dt>Modulus used for buckling</dt><dd>290 GPa</dd>
+              <dt>Compressive strength limit</dt><dd>283 MPa</dd>
+            </dl>
+            <a href="https://publications.anl.gov/anlpubs/2020/09/163045.pdf#page=31">Argonne, Table 3.1</a>
+          </th>
+          <th scope="row">AH / LB</th><td>37.160 mm square tube, 1.960 mm wall</td><td>2.828</td><td>14.164</td>
+        </tr>
+        <tr><th scope="row">HI / KL</th><td>31.059 mm square tube, 1.960 mm wall</td><td>2.000</td><td>8.281</td></tr>
+        <tr><th scope="row">IJ / JK</th><td>32.228 mm square tube, 1.960 mm wall</td><td>2.000</td><td>8.613</td></tr>
+        <tr><th scope="row">DI / FK</th><td>16.437 mm square tube, 1.960 mm wall</td><td>2.000</td><td>4.120</td></tr>
+        <tr><th scope="row">EJ</th><td>4.178 mm square tube, 1.960 mm wall</td><td>2.000</td><td>0.631</td></tr>
       </tbody>
       <tfoot>
         <tr><th scope="row" colspan="4">Total per side truss (N)</th><td>81.850</td></tr>
