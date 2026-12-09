@@ -569,4 +569,5 @@ My final design uses two identical six-panel Pratt trusses spanning 12.00 m, wit
 <section class="discussion" id="limitations" aria-labelledby="limitations-heading">
   <h2 id="limitations-heading">Limitations</h2>
   <p>Though beryllium led to the lightest compression members in my calculations, it would be very expensive, difficult, and potentially hazardous to fabricate. For a design intended for real-world construction, I would keep my layout and cross-sections, but I would test commercially available steel or aluminum tubes for the compression members.</p>
+  <p>I modeled this bridge using the concepts covered in this course. 36 pounds is incredibly light, and covers the truss members alone. A complete design would have to account for the weight of the rest of the bridge, as well as consider potential failure modes not covered in this class.</p>
 </section>
