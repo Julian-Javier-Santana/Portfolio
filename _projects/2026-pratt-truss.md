@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Pratt truss bridge
+title: Statics Portfolio Problem
 description: Six-panel pedestrian bridge truss with CFRP tension rods and beryllium compression tubes.
 course: ENGRD 2020 / Statics
 technologies: [Statics, Truss analysis, CFRP]
